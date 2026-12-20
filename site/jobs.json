@@ -1,7 +1,6 @@
 {
   "version": 1,
-  "updated": null,
-  "report": null,
+  "updated": "2026-12-20T02:45:57.499Z",
   "jobs": [
     {
       "id": "tolication-1428",
@@ -1617,5 +1616,22 @@
       "checked": "2026-12-20",
       "rank": 57
     }
-  ]
+  ],
+  "report": {
+    "attempted": 77,
+    "ok": 71,
+    "scanned": 6572,
+    "added": 0,
+    "closed": 0,
+    "unconfirmed": 8,
+    "failed": [
+      "Greenhouse/drivewealth",
+      "Greenhouse/postman",
+      "Ashby/APEXX",
+      "Ashby/opendr",
+      "Ashby/pod-network",
+      "Ashby/browserbase"
+    ],
+    "rechecked": 0
+  }
 }
