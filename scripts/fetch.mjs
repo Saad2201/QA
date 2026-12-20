@@ -73,18 +73,20 @@ export async function list(source,slug,company,request=get){
  throw Error('Pagination limit reached')
 }
 export async function probe(j,request=get){
- if(!trusted(j))return 'unknown'
+ const unknown=reason=>{console.warn('Route not verified',j.id,reason);return 'unknown'}
+ if(!trusted(j))return unknown('custom domain')
  try{
   const r=await request(j.url)
   if([404,410].includes(r.status))return 'gone'
-  if(!r.ok || !r.headers.get('content-type')?.includes('text/html'))return 'unknown'
+  if(!r.ok || !r.headers.get('content-type')?.includes('text/html'))return unknown('HTTP '+r.status)
   const body=await r.text()
-  if(body.length<150||/captcha|just a moment|access denied|no longer (?:available|accepting)|job (?:has been )?(?:closed|removed|not found)|position (?:has been )?filled/i.test(body))return 'unknown'
+  const visible=clean(body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,''))
+  if(body.length<150||/just a moment|access denied|no longer (?:available|accepting)|job (?:has been )?(?:closed|removed|not found)|position (?:has been )?filled|verify you are human|complete the captcha/i.test(visible))return unknown('blocked or possibly closed')
   // Ashby returns a client-rendered shell. Require the current public board
   // record with a complete job description in addition to the HTTP check.
-  if(j.source!=='Ashby'&&!clean(body).toLowerCase().includes(j.title.toLowerCase().slice(0,18)))return 'unknown'
+  if(j.source!=='Ashby'&&!clean(body).toLowerCase().includes(j.title.toLowerCase().slice(0,18)))return unknown('title mismatch')
   return 'ok'
- }catch{return 'unknown'}
+ }catch(e){return unknown(e.name)}
 }
 export async function merge(previous,results,now,probeRole=probe){
  const day=now.slice(0,10),jobs=previous.jobs.map(j=>({...j})),index=new Map()
@@ -103,7 +105,10 @@ export async function merge(previous,results,now,probeRole=probe){
    if(prior && prior.board && prior.board!==result.board)continue
    if(prior&&!prior.board&&!keys(prior).some(k=>!k.startsWith('name:')&&keys(item).includes(k)))continue
    if(prior && prior.board===result.board && prior.code!==item.code && present.has(prior.code))continue
-   if(!trusted(item)||await probeRole(item)!=='ok'){report.unconfirmed++;continue}
+   if(!trusted(item)||await probeRole(item)!=='ok'){
+    console.log('Unconfirmed listing',item.id, trusted(item)?'provider link':'external careers page')
+    report.unconfirmed++;continue
+   }
    const {id,company,title,url,source,board,code,published}=item
    const attrs={url,source,board,code,checked:day,...(published?{published}:{})}
    if(prior){

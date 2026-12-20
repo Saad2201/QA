@@ -17,13 +17,11 @@
     "legion": "Legion",
     "newrelic": "New Relic",
     "deepintent": "DeepIntent",
-    "drivewealth": "DriveWealth",
     "pay2dc": "Pay2DC",
     "yipitdata": "YipitData",
     "stripe": "Stripe",
     "razorpaysoftwareprivatelimited": "Razorpay",
     "rockstargames": "Rockstar Games",
-    "postman": "Postman",
     "datadog": "Datadog",
     "coinbase": "Coinbase",
     "okta": "Okta",
@@ -31,7 +29,15 @@
     "rubrik": "Rubrik",
     "karat": "Karat",
     "coherehealth": "Cohere Health",
-    "vonage": "Vonage"
+    "vonage": "Vonage",
+    "zetaglobal": "Zeta Global",
+    "skildai-careers": "Skild AI",
+    "hyreo": "Hyreo",
+    "onetrust": "OneTrust",
+    "axicorpfinancialservicesptyltd": "Axi",
+    "yipitdatajobs": "YipitData",
+    "socket": "Socket",
+    "nasdaq": "Nasdaq"
   },
   "Lever": {
     "endpointclinical": "Endpoint Clinical",
@@ -52,7 +58,12 @@
     "meesho": "Meesho",
     "moonpay": "MoonPay",
     "merklescience": "Merkle Science",
-    "Sprinto": "Sprinto"
+    "Sprinto": "Sprinto",
+    "acceldata": "Acceldata",
+    "neuron7": "Neuron7",
+    "weloglobal": "Welo Global",
+    "dozee": "Dozee",
+    "ampd-energy": "Ampd Energy"
   },
   "Ashby": {
     "Meraki-Labs": "Meraki Labs",
@@ -77,9 +88,10 @@
     "AHL-SaafAI": "Saaf AI",
     "linear": "Linear",
     "supabase": "Supabase",
-    "browserbase": "Browserbase",
     "replit": "Replit",
     "3y-health": "3Y Health",
-    "trailhq": "Trail"
+    "trailhq": "Trail",
+    "netgear": "NETGEAR",
+    "Browserbase": "Browserbase"
   }
 }
