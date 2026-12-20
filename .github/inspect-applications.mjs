@@ -42,18 +42,38 @@ for(const j of jobs){
  if(['careers.triomics.com','www.careers-page.com','jobs.lever.co'].includes(u.host))u.pathname+='/apply'
  pages.add(u.href)
 }
-// Direct employer alternatives for jobs listed by intermediaries.
-pages.add('https://duckcreek.wd1.myworkdayjobs.com/en-US/duckcreekcareers/job/QA-Tester-I_REQID55284-1')
-pages.add('https://careers-qualitykiosk.peoplestrong.com/job/detail/R-0046124-01')
+// Known direct employer routes for jobs that also appear on other boards.
+// Check the employer response even if an aggregator still advertises the job.
+const alternatives={
+ 'Duck Creek':'https://duckcreek.wd1.myworkdayjobs.com/en-US/duckcreekcareers/job/QA-Tester-I_REQID55284-1',
+ 'QualityKiosk':'https://careers-qualitykiosk.peoplestrong.com/job/detail/R-0046124-01',
+ 'Siemens':'https://jobs.sw.siemens.com/bangalore-ind/software-test-engineer/1A1EFA1D37AB4EE5A93F241CD17F8B06/job/',
+ 'PayU portal':'https://careers.payu.in/talentcommunity/apply/54431280/?locale=en_GB',
+ 'ECI alternate':'https://jobs.dayforcehcm.com/en-US/eci/candidateportal/jobs/841',
+ 'Mindera':'https://apply.workable.com/minderacraft/j/70ECA0615A/apply/',
+ 'Accenture portal':'https://mycareer.accenture.com/?JRID=ATCI-5707337-S2065937&source=careers',
+ 'Daemon Ventures':'https://docs.google.com/forms/d/e/1FAIpQLSfiuw46fmKgdxHJgrheYJi9R2xDVFvvzQNnnvL2vzJSCUA3_Q/viewform',
+ 'Amazon Chennai':'https://www.amazon.jobs/en/jobs/10607022/device-associate-mmpt',
+ 'Amazon Bengaluru':'https://atoz.amazon/en-us/jobs/job/10466461',
+ 'Meraki original':'https://jobs.ashbyhq.com/Meraki-Labs/16725a61-c680-4f1c-8785-44b1bde6a6d7',
+ 'CUBE original':'https://jobs.ashbyhq.com/CUBE/e2d3fa95-2e57-4696-8a0f-5e6739a0b0eb'
+}
+if(process.argv.includes('--alternatives'))pages.clear()
+for(const url of Object.values(alternatives))pages.add(url)
 const clean=s=>s.replace(/<(script|style|svg|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()
 async function inspect(url){
- const key=new URL(url).hostname+' '+jobs.filter(j=>url.startsWith(j.url)).map(j=>j.id).join(',')
+ const key=Object.keys(alternatives).find(k=>alternatives[k]===url)||new URL(url).hostname+' '+jobs.filter(j=>url.startsWith(j.url)).map(j=>j.id).join(',')
  try{
   const {stdout}=await promisify(execFile)('google-chrome',['--headless','--disable-gpu','--no-first-run','--disable-dev-shm-usage','--virtual-time-budget=10000','--user-data-dir='+mkdtempSync(join(tmpdir(),'job-')),'--dump-dom',url],{timeout:25000,maxBuffer:10000000})
   const body=clean(stdout)
   const fields=(stdout.match(/<input\b[^>]*type="(?:file|email)"/gi)||[]).length
-  const signals=body.match(/.{0,30}(?:no longer|not (?:available|accepting|found)|(?:job|position|vacancy|listing) (?:is |has been )?(?:filled|closed|removed|expired|unavailable)|applications (?:closed|are closed)|job posting end|application deadline|submit application|apply (?:now|for this|to this)|upload (?:your )?(?:cv|resume)|\bnov(?:ember)?\b).{0,56}/gi)||[]
-  console.log('CHECK',key,fields,body.slice(0,130),signals.slice(0,6).join(' / ').slice(0,360))
+  const title=clean(stdout.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]||'').slice(0,95)
+  const unavailable=body.match(/no longer (?:accepting|available|takes)|not (?:available|accepting|found)|(?:job|role|position|vacancy|listing) (?:is |has |has been )?(?:filled|closed|removed|expired|unavailable)|applications (?:closed|are closed)|no such job|this posting is no longer|not taking responses/i)?.[0]
+  const apply=body.match(/\b(?:submit (?:my )?application|apply (?:now|for this|to this)|upload (?:your )?(?:cv|resume)|apply|submit)\b/i)?.[0]
+  const gated=/sign in to apply|log in to|login to|create an account|verification successful|security check|just a moment|access denied/i.test(body)
+  const dates=[...stdout.matchAll(/"(datePosted|validThrough)"\s*:\s*"(\d{4}-\d\d-\d\d)/g)].map(m=>m[1]+' '+m[2]).slice(0,2)
+  const required=(stdout.match(/<(?:input|textarea|select)\b[^>]*(?:required|aria-required="true")/gi)||[]).length
+  console.log('CHECK',key,JSON.stringify({title,unavailable,fields,required,apply,gated,dates,length:body.length}))
  }catch(e){console.log('CHECK',key,'unable to verify',e.name)}
 }
 const urls=[...pages]

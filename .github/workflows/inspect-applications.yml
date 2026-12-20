@@ -15,4 +15,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Read public employer pages in clean Chrome profiles
-        run: node .github/inspect-applications.mjs
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            node .github/inspect-applications.mjs --alternatives
+          else
+            node .github/inspect-applications.mjs
+          fi
