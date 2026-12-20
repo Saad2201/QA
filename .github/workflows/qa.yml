@@ -1,0 +1,56 @@
+name: QA jobs
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'scripts/**', '.github/workflows/qa.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3,9,15,21 * * *'
+concurrency:
+  group: qa-pages
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Check matching and retention
+        run: |
+          node --check site/board.js
+          node scripts/test.mjs
+      - name: Pull fresh employer listings
+        run: node scripts/refresh.mjs
+      - name: Save the public job snapshot
+        run: |
+          git add -- site/jobs.json
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Refresh public listings" -- site/jobs.json
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish board
+        id: publish
+        uses: actions/deploy-pages@v4
