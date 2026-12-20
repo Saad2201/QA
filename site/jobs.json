@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T02:49:33.702Z",
+  "updated": "2026-12-20T02:51:49.079Z",
   "jobs": [
     {
       "id": "tolication-1428",
@@ -1638,7 +1638,7 @@
       "checked": "2026-12-20",
       "region": "B",
       "mode": "Bengaluru",
-      "stage": "active",
+      "stage": "check",
       "exp": "3–4",
       "tags": "manual API Playwright UAT automation mobile",
       "domain": "E-commerce",
@@ -1646,7 +1646,8 @@
       "auto": true,
       "first": "2026-12-20",
       "pay": "",
-      "rank": 183
+      "rank": 183,
+      "reason": "Review required experience or automation skills"
     },
     {
       "id": "greenhouse-particle41llc-5267494008",
@@ -1659,7 +1660,7 @@
       "checked": "2026-12-20",
       "region": "R",
       "mode": "Remote · India - Remote",
-      "stage": "active",
+      "stage": "check",
       "exp": "3–8",
       "tags": "manual API Playwright UAT automation",
       "domain": "Software",
@@ -1667,7 +1668,8 @@
       "auto": true,
       "first": "2026-12-20",
       "pay": "",
-      "rank": 184
+      "rank": 184,
+      "reason": "Review required experience or automation skills"
     },
     {
       "id": "lever-kobie-f05856c8-23be-4024-b417-d19a342a1027",
@@ -1680,7 +1682,7 @@
       "checked": "2026-12-20",
       "region": "B",
       "mode": "Bengaluru, Karnataka · hybrid",
-      "stage": "active",
+      "stage": "check",
       "exp": "3–5",
       "tags": "manual API Playwright automation",
       "domain": "Software",
@@ -1688,7 +1690,8 @@
       "auto": true,
       "first": "2026-12-20",
       "pay": "",
-      "rank": 185
+      "rank": 185,
+      "reason": "Review required experience or automation skills"
     },
     {
       "id": "lever-weloglobal-0628962f-fd19-4bf9-92f0-d067e8115a12",
@@ -1702,7 +1705,7 @@
       "region": "O",
       "mode": "Gurgaon, India · onsite",
       "stage": "move",
-      "exp": "Not stated",
+      "exp": "1–2",
       "tags": "manual automation mobile",
       "domain": "Software",
       "match": "G",
@@ -1723,7 +1726,7 @@
       "published": "2026-10-14",
       "region": "O",
       "mode": "Chennai, India · OnSite",
-      "stage": "move",
+      "stage": "check",
       "exp": "3–5",
       "tags": "manual API Playwright automation mobile",
       "domain": "Software",
@@ -1731,7 +1734,8 @@
       "auto": true,
       "first": "2026-12-20",
       "pay": "",
-      "rank": 187
+      "rank": 187,
+      "reason": "Review required experience or automation skills"
     },
     {
       "id": "ashby-netgear-43f54f9e-60d3-4117-926f-8eab939c4fb2",
@@ -1745,7 +1749,7 @@
       "published": "2026-12-07",
       "region": "B",
       "mode": "Bengaluru, India · Hybrid",
-      "stage": "active",
+      "stage": "check",
       "exp": "2–4",
       "tags": "manual API Playwright automation mobile",
       "domain": "Software",
@@ -1753,23 +1757,22 @@
       "auto": true,
       "first": "2026-12-20",
       "pay": "",
-      "rank": 188
+      "rank": 188,
+      "reason": "Review required experience or automation skills"
     }
   ],
   "report": {
-    "attempted": 89,
+    "attempted": 87,
     "ok": 84,
     "scanned": 7626,
-    "added": 6,
+    "added": 0,
     "closed": 0,
     "unconfirmed": 0,
     "failed": [
-      "Greenhouse/hyreo",
       "Ashby/APEXX",
       "Ashby/opendr",
-      "Ashby/pod-network",
-      "Ashby/Browserbase"
+      "Ashby/pod-network"
     ],
-    "rechecked": 5
+    "rechecked": 11
   }
 }
