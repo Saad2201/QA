@@ -15,3 +15,9 @@ Only supported ATS jobs can be refreshed automatically. Other initial links reta
 ## Development
 
 Use Node 24. Run `node scripts/test.mjs` and `node --check site/board.js`. Use `node scripts/refresh.mjs` to fetch real listings. Serve the site folder on localhost or HTTPS for Web Crypto. Never commit private notes, credentials, backup files or application history.
+
+## Application checks
+
+**Actions → Inspect application pages → Run workflow** opens supported employer pages in clean Chrome profiles. It reports visible status and form signals for manual review. It cannot submit forms, change tracker data or edit the job list. A blank response, an access challenge or a sign-in prompt leaves availability uncertain.
+
+The December review keeps November 2026 listings out of open results until a role-specific form has been verified. Record the verification day in `formVerified` on that job and restore the appropriate stage on review. Keep the original ID. The scheduled refresh cannot use the first-seen date as evidence of a new posting.

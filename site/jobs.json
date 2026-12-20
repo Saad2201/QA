@@ -17,9 +17,10 @@
       "stage": "active",
       "url": "https://workafy.com/job/qa-test-analyst-1428",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 1,
-      "posted": "2026-12-18"
+      "posted": "2026-12-18",
+      "reason": "Applications due 17 January 2027."
     },
     {
       "id": "firstadvanta-favyf5cf5p",
@@ -36,7 +37,7 @@
       "stage": "active",
       "url": "https://firstadvantage.jazz.co/apply/FAVyf5Cf5p/Software-QA-SpecialistRemote",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 2
     },
     {
@@ -51,11 +52,12 @@
       "domain": "SaaS",
       "tags": "manual",
       "match": "S",
-      "stage": "active",
+      "stage": "check",
       "url": "https://wellfound.com/jobs/4895806-qa-tester-remote-india",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 3
+      "checked": "2026-12-20",
+      "rank": 3,
+      "reason": "Wellfound lists the role as one month old. Recent recruiter activity alone does not confirm intake."
     },
     {
       "id": "daemonventur-unoqlm5b",
@@ -72,8 +74,11 @@
       "stage": "active",
       "url": "https://cutshort.io/job/QA-Tester-Manual-Daemon-Ventures-UNoQLm5B",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 4
+      "checked": "2026-12-20",
+      "rank": 4,
+      "reason": "QA Tester application form verified on 20 December.",
+      "posted": "2026-11-18",
+      "formVerified": "2026-12-20"
     },
     {
       "id": "workfallindi-42cfec4f40f58d98",
@@ -90,7 +95,7 @@
       "stage": "active",
       "url": "https://in.indeed.com/viewjob?jk=42cfec4f40f58d98",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 5
     },
     {
@@ -108,7 +113,7 @@
       "stage": "active",
       "url": "https://in.indeed.com/viewjob?jk=5c2e8f9c9cbc3d21",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 6
     },
     {
@@ -143,11 +148,13 @@
       "domain": "Insurance",
       "tags": "manual API UAT",
       "match": "S",
-      "stage": "active",
+      "stage": "check",
       "url": "https://www.hirist.com/j/quality-assurance-engineer-manual-testing-1667004",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 8
+      "checked": "2026-12-20",
+      "rank": 8,
+      "reason": "August listing. No current employer application confirmed.",
+      "posted": "2026-08-29"
     },
     {
       "id": "omssoftware-qaengineermanualtest",
@@ -164,7 +171,7 @@
       "stage": "active",
       "url": "https://omssoftware.com.au/careers/qa-engineer-manual-testing/",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 9
     },
     {
@@ -182,26 +189,28 @@
       "stage": "active",
       "url": "https://in.linkedin.com/jobs/view/qa-tester-i-at-duck-creek-technologies-4497979946",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 10
+      "checked": "2026-12-20",
+      "rank": 10,
+      "reason": "Employer requisition REQID55284. The Workday page may require browser verification."
     },
     {
       "id": "mindera-3f048c9593abd613",
       "company": "Mindera",
       "title": "Junior QA Engineer – Digital Commerce",
       "region": "B",
-      "mode": "Hybrid",
+      "mode": "Bengaluru · verify work model",
       "exp": "2–4",
       "pay": "",
-      "source": "Indeed",
+      "source": "Workable",
       "domain": "E-commerce",
       "tags": "manual API automation",
       "match": "S",
       "stage": "active",
-      "url": "https://in.indeed.com/m/viewjob?jk=3f048c9593abd613",
+      "url": "https://apply.workable.com/minderacraft/j/70ECA0615A/apply/",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 11
+      "checked": "2026-12-20",
+      "rank": 11,
+      "reason": "Workable lists on-site and the job description says hybrid. Confirm the work arrangement."
     },
     {
       "id": "appinessinte-jrqaengineer",
@@ -218,7 +227,7 @@
       "stage": "active",
       "url": "https://www.appinessworld.com/careers/job-details/jr-qa-engineer/",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 12
     },
     {
@@ -236,7 +245,7 @@
       "stage": "active",
       "url": "https://intelligrow.co/careers/qa-engineer/",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 13
     },
     {
@@ -254,7 +263,7 @@
       "stage": "active",
       "url": "https://wellfound.com/jobs/5158057-qa-engineer",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 14
     },
     {
@@ -272,7 +281,7 @@
       "stage": "active",
       "url": "https://signzy.keka.com/careers/jobdetails/132868",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 15
     },
     {
@@ -287,11 +296,12 @@
       "domain": "Web",
       "tags": "manual",
       "match": "S",
-      "stage": "active",
+      "stage": "check",
       "url": "https://in.linkedin.com/jobs/view/qa-manual-testing-engineer-at-antino-4498155449",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 16
+      "checked": "2026-12-20",
+      "rank": 16,
+      "reason": "LinkedIn shows a month-old listing. Current intake unconfirmed."
     },
     {
       "id": "recro-4498095711",
@@ -308,7 +318,7 @@
       "stage": "active",
       "url": "https://in.linkedin.com/jobs/view/quality-assurance-tester-at-recro-4498095711",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 17
     },
     {
@@ -346,9 +356,10 @@
       "stage": "active",
       "url": "https://workafy.com/job/quality-assurance-engineer-1221",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 19,
-      "posted": "2026-12-13"
+      "posted": "2026-12-13",
+      "reason": "Applications due 12 January 2027."
     },
     {
       "id": "centredatafo-1ed6fdfc3603f535",
@@ -365,7 +376,7 @@
       "stage": "active",
       "url": "https://in.indeed.com/viewjob?jk=1ed6fdfc3603f535",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 20
     },
     {
@@ -380,11 +391,12 @@
       "domain": "Web",
       "tags": "manual API",
       "match": "G",
-      "stage": "active",
+      "stage": "check",
       "url": "https://careerfit.ai/find-jobs/software-test-engineer-processautometa-llp-228445",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 21
+      "checked": "2026-12-20",
+      "rank": 21,
+      "reason": "Careerfit lists this as 46 days old. No current employer form confirmed."
     },
     {
       "id": "triomics-06615955-34e0-42bb-8353-b875a1fb983b",
@@ -401,7 +413,7 @@
       "stage": "active",
       "url": "https://careers.triomics.com/jobs/06615955-34e0-42bb-8353-b875a1fb983b",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 22
     },
     {
@@ -416,11 +428,12 @@
       "domain": "Fintech",
       "tags": "manual API",
       "match": "G",
-      "stage": "active",
+      "stage": "check",
       "url": "https://www.shine.com/jobs/quality-assurance-manual-tester-bengaluru/inkle/19881580",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 23
+      "checked": "2026-12-20",
+      "rank": 23,
+      "reason": "Shine shows a month-old listing. Current intake unconfirmed."
     },
     {
       "id": "augustinnova-manualtester",
@@ -437,8 +450,9 @@
       "stage": "active",
       "url": "https://augustinnovate.com/careers/manual-tester",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 24
+      "checked": "2026-12-20",
+      "rank": 24,
+      "reason": "The employer provides application instructions by email."
     },
     {
       "id": "btqas-manualqaengineer",
@@ -455,7 +469,7 @@
       "stage": "active",
       "url": "https://www.btqas.com/hiring",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 25
     },
     {
@@ -473,7 +487,7 @@
       "stage": "active",
       "url": "https://in.linkedin.com/jobs/view/quality-assurance-test-engineer-manual%2Bautomation-at-sycamore-informatics-inc-4500963459",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 26
     },
     {
@@ -488,11 +502,12 @@
       "domain": "SaaS",
       "tags": "manual",
       "match": "G",
-      "stage": "active",
+      "stage": "check",
       "url": "https://jeevikaindia.com/jobs.php?job=JEV2610BFF01E2864",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 27
+      "checked": "2026-12-20",
+      "rank": 27,
+      "reason": "Older portal listing. A matching FlyyX ad dates to 2022. Current intake unconfirmed."
     },
     {
       "id": "amazon-10585314",
@@ -509,7 +524,7 @@
       "stage": "active",
       "url": "https://atoz.amazon/en-us/jobs/job/10585314?ss=paid",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 28,
       "posted": "2026-10-21"
     },
@@ -525,11 +540,13 @@
       "domain": "Web",
       "tags": "manual API",
       "match": "G",
-      "stage": "active",
+      "stage": "check",
       "url": "https://www.hirist.com/j/quality-assurance-engineer-manual-testing-1664795",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 29
+      "checked": "2026-12-20",
+      "rank": 29,
+      "reason": "August listing. No current employer application confirmed.",
+      "posted": "2026-08-20"
     },
     {
       "id": "qktech-r-0046124-01",
@@ -543,12 +560,13 @@
       "domain": "Financial services",
       "tags": "manual API",
       "match": "G",
-      "stage": "active",
+      "stage": "closed",
       "url": "https://qktech.com/careers/current-openings/test-engineer-bengaluru-r-0046124-01/",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 30,
-      "posted": "2026-10-21"
+      "posted": "2026-10-21",
+      "reason": "QKTech says this role has closed and no longer takes applications."
     },
     {
       "id": "navatech-2086169",
@@ -562,11 +580,12 @@
       "domain": "SaaS",
       "tags": "manual",
       "match": "G",
-      "stage": "active",
+      "stage": "check",
       "url": "https://www.jobaaj.com/job/nava-tech-qa-engineer-bengaluru-bangalore-karnataka-1-to-2-years-2086169",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 31
+      "checked": "2026-12-20",
+      "rank": 31,
+      "reason": "The portals disagree on this listing’s age. Current employer intake unconfirmed."
     },
     {
       "id": "sizzle-jev261145a9353e78",
@@ -580,11 +599,12 @@
       "domain": "Gaming",
       "tags": "manual",
       "match": "G",
-      "stage": "active",
+      "stage": "check",
       "url": "https://jeevikaindia.com/jobs.php?job=JEV261145A9353E78",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 32
+      "checked": "2026-12-20",
+      "rank": 32,
+      "reason": "Portal shows a 23-day-old listing. The application requires sign-in and intake is unconfirmed."
     },
     {
       "id": "theinterview-qaautomationinternpl",
@@ -601,7 +621,7 @@
       "stage": "active",
       "url": "https://www.theinterviews.ai/careers/qa-automation-intern-playwright-india",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 33
     },
     {
@@ -619,7 +639,7 @@
       "stage": "active",
       "url": "https://zethic.com/careers/apply/qa/",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 34
     },
     {
@@ -637,7 +657,7 @@
       "stage": "active",
       "url": "https://www.btqas.com/hiring",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 35
     },
     {
@@ -648,14 +668,14 @@
       "mode": "On-site",
       "exp": "2–5",
       "pay": "",
-      "source": "NewOpenJob",
+      "source": "BambooHR",
       "domain": "SaaS",
       "tags": "manual automation Playwright",
       "match": "T",
       "stage": "active",
       "url": "https://infrrd.bamboohr.com/careers/236",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 36
     },
     {
@@ -663,18 +683,19 @@
       "company": "Siemens",
       "title": "Software Test Engineer",
       "region": "B",
-      "mode": "Not stated",
+      "mode": "Hybrid",
       "exp": "1–2",
       "pay": "",
-      "source": "Indeed",
+      "source": "Employer",
       "domain": "Enterprise",
       "tags": "manual",
       "match": "T",
       "stage": "active",
-      "url": "https://in.indeed.com/viewjob?jk=2152a6782fd8af0e",
+      "url": "https://jobs.sw.siemens.com/bangalore-ind/software-test-engineer/1A1EFA1D37AB4EE5A93F241CD17F8B06/job/",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 37
+      "checked": "2026-12-20",
+      "rank": 37,
+      "posted": "2026-12-09"
     },
     {
       "id": "letstream-3902529",
@@ -691,8 +712,9 @@
       "stage": "active",
       "url": "https://wellfound.com/jobs/3902529-quality-assurance-tester-qa-tester",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 38
+      "checked": "2026-12-20",
+      "rank": 38,
+      "reason": "Wellfound showed a repost one week before the 20 December check. Original posting date unknown."
     },
     {
       "id": "octalogictec-automationtester",
@@ -709,8 +731,9 @@
       "stage": "active",
       "url": "https://octalogic.tech/careers/automation-tester/",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 39
+      "checked": "2026-12-20",
+      "rank": 39,
+      "posted": "2026-10-14"
     },
     {
       "id": "accenture-atci-5707337-s2065937",
@@ -727,7 +750,7 @@
       "stage": "active",
       "url": "https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-5707337-S2065937_en&title=Quality+Engineer+%28Tester%2C+Manual%29",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 40
     },
     {
@@ -742,12 +765,13 @@
       "domain": "Payments",
       "tags": "manual API",
       "match": "T",
-      "stage": "active",
+      "stage": "check",
       "url": "https://careers.payu.in/job/Bengaluru-QA-Engineer-Web%2C-Mobile-%26-Backend/54431280",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 41,
-      "posted": "2026-12-17"
+      "posted": "2026-12-17",
+      "reason": "The application link returned to the careers home page. No role-specific form confirmed."
     },
     {
       "id": "okdasolution-1662114",
@@ -761,11 +785,13 @@
       "domain": "E-commerce",
       "tags": "manual API",
       "match": "T",
-      "stage": "active",
+      "stage": "check",
       "url": "https://www.hirist.com/j/quality-assurance-test-engineer-manual-testing-1662114",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 42
+      "checked": "2026-12-20",
+      "rank": 42,
+      "reason": "August listing. Recent recruiter activity alone does not confirm intake.",
+      "posted": "2026-08-11"
     },
     {
       "id": "zyoin-l93y9946",
@@ -782,7 +808,7 @@
       "stage": "active",
       "url": "https://www.careers-page.com/zyoin-jobs/job/L93Y9946",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 43
     },
     {
@@ -820,8 +846,9 @@
       "stage": "active",
       "url": "https://www.hirist.com/j/qa-engineer-i-manual-automation-testing-1689087",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 45
+      "checked": "2026-12-20",
+      "rank": 45,
+      "posted": "2026-12-10"
     },
     {
       "id": "connectandhe-1684383",
@@ -835,11 +862,13 @@
       "domain": "Healthcare",
       "tags": "manual API automation",
       "match": "T",
-      "stage": "active",
+      "stage": "check",
       "url": "https://www.hirist.com/j/qa-engineer-manual-and-automation-1684383",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 46
+      "checked": "2026-12-20",
+      "rank": 46,
+      "reason": "November listing. No current employer application confirmed.",
+      "posted": "2026-11-18"
     },
     {
       "id": "globalitfami-2131784",
@@ -853,11 +882,12 @@
       "domain": "Web",
       "tags": "manual API automation Playwright",
       "match": "T",
-      "stage": "active",
+      "stage": "check",
       "url": "https://www.jobaaj.com/job/global-it-family-qa-manual-automation-engineer-bengaluru-bangalore-0-to-4-years-2131784",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 47
+      "checked": "2026-12-20",
+      "rank": 47,
+      "reason": "Portal shows a three-week-old listing. No current employer form confirmed."
     },
     {
       "id": "coducertechn-88450f74a19ff9f1",
@@ -874,7 +904,7 @@
       "stage": "active",
       "url": "https://in.indeed.com/viewjob?jk=88450f74a19ff9f1",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 48
     },
     {
@@ -892,7 +922,7 @@
       "stage": "active",
       "url": "https://amazon.jobs/en/jobs/10628384/quality-assurance-engineer-i-alexa-connectivity-devices",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 49,
       "posted": "2026-12-14"
     },
@@ -908,11 +938,12 @@
       "domain": "Web",
       "tags": "manual API trainee",
       "match": "T",
-      "stage": "active",
+      "stage": "check",
       "url": "https://wellfound.com/jobs/4960278-manual-qe-intern",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 50
+      "checked": "2026-12-20",
+      "rank": 50,
+      "reason": "Wellfound shows a month-old internship. Current intake unconfirmed."
     },
     {
       "id": "dieture-5137615",
@@ -926,11 +957,13 @@
       "domain": "Enterprise",
       "tags": "manual automation",
       "match": "T",
-      "stage": "active",
+      "stage": "check",
       "url": "https://wellfound.com/jobs/5137615-qa-engineer",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 51
+      "checked": "2026-12-20",
+      "rank": 51,
+      "reason": "Freehire reports a November posting. Employer intake unconfirmed.",
+      "posted": "2026-11-29"
     },
     {
       "id": "firstadvanta-qgehxnztt9",
@@ -947,7 +980,7 @@
       "stage": "check",
       "url": "https://firstadvantage.jazz.co/apply/qgEHXnZTt9/Associate-Software-QA-Engineer",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 126
     },
     {
@@ -965,7 +998,7 @@
       "stage": "check",
       "url": "https://alion.io/job/evaratus-manual-tester-qa",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 132
     },
     {
@@ -983,7 +1016,7 @@
       "stage": "check",
       "url": "https://firstadvantage.jazz.co/apply/EVPaLtdtME/Associate-Software-QA-Specialist-Remote",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 135
     },
     {
@@ -1001,7 +1034,7 @@
       "stage": "check",
       "url": "https://www.jobaaj.com/job/sketch-brahma-technologies-qa-engineer-automation-manual-1-3-years-bangalore-bengaluru-1-to-3-years-2349736",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 144
     },
     {
@@ -1019,7 +1052,7 @@
       "stage": "check",
       "url": "https://cutshort.io/job/Quality-Assurance-QA-Engineer-Intern-Bengaluru-Bangalore-appscrip-wpWOdcOs",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 148
     },
     {
@@ -1034,12 +1067,13 @@
       "domain": "Devices",
       "tags": "manual",
       "match": "G",
-      "stage": "move",
+      "stage": "check",
       "url": "https://amazon.jobs/en/jobs/10607022/device-associate-mmpt",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 149,
-      "posted": "2026-11-17"
+      "posted": "2026-11-17",
+      "reason": "The November vacancy still shows Apply now, but the application form could not be confirmed."
     },
     {
       "id": "amazon-10617616",
@@ -1056,7 +1090,7 @@
       "stage": "move",
       "url": "https://www.amazon.jobs/en/jobs/10617616/associate-quality-services",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 150,
       "posted": "2026-12-01"
     },
@@ -1075,7 +1109,7 @@
       "stage": "move",
       "url": "https://in.linkedin.com/jobs/view/quality-assurance-analyst-at-infor-4497930015",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 151
     },
     {
@@ -1093,7 +1127,7 @@
       "stage": "check",
       "url": "https://hiredirector.com/jobs/junior-software-tester-mysuru",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 152
     },
     {
@@ -1111,7 +1145,7 @@
       "stage": "check",
       "url": "https://metrohires.com/jobs/junior-software-tester-mysuru",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 153
     },
     {
@@ -1129,7 +1163,7 @@
       "stage": "check",
       "url": "https://careerwood.com/jobs/junior-software-quality-assurance-engineer-mysuru",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 154
     },
     {
@@ -1147,7 +1181,7 @@
       "stage": "check",
       "url": "https://cutshort.io/job/Software-QA-Tester-Web-Application-and-WhatsApp-Integration-Pointible-Technologies-Pvt-Ltd-JqyYNSU5",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 155
     },
     {
@@ -1165,7 +1199,7 @@
       "stage": "check",
       "url": "https://in.linkedin.com/jobs/view/manual-qa-engineer-%E2%80%94-web-mobile-at-roleloop-4499131718",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 156
     },
     {
@@ -1183,7 +1217,7 @@
       "stage": "check",
       "url": "https://jeevikaindia.com/jobs.php?job=JEV2610B0C08F8884",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 157
     },
     {
@@ -1201,7 +1235,7 @@
       "stage": "check",
       "url": "https://in.linkedin.com/jobs/view/manual-tester-at-prishio-4481302965",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 158
     },
     {
@@ -1219,7 +1253,7 @@
       "stage": "check",
       "url": "https://builtin.com/job/qa-engineer-1-manual/12496852",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 159
     },
     {
@@ -1237,7 +1271,7 @@
       "stage": "check",
       "url": "https://builtin.com/job/qa-test-engineer-manual-and-automation-2-3-yrs-exp/11075572",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 160
     },
     {
@@ -1255,7 +1289,7 @@
       "stage": "check",
       "url": "https://careers.wipro.com/job/TEST-ENGINEER-L2/225303-en_US/",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 161,
       "posted": "2026-12-12"
     },
@@ -1274,7 +1308,7 @@
       "stage": "check",
       "url": "https://careers.wipro.com/job/Bengaluru-TEST-ENGINEER-L3-IND-560035/225455-en_US/",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 162,
       "posted": "2026-12-13"
     },
@@ -1311,7 +1345,7 @@
       "stage": "check",
       "url": "https://cutshort.io/job/QA-Associate-Bengaluru-Bangalore-Binocs-Labs-Pvt-Ltd-h9H2DYhj",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 164
     },
     {
@@ -1326,11 +1360,12 @@
       "domain": "Devices",
       "tags": "manual",
       "match": "G",
-      "stage": "check",
+      "stage": "closed",
       "url": "https://amazon.jobs/en/jobs/10466461/associate-quality-services-auto-software-smart-vehicles-asv",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 165
+      "checked": "2026-12-20",
+      "rank": 165,
+      "reason": "Amazon marks requisition 10466461 as unavailable."
     },
     {
       "id": "endpointclin-e3583a95-7553-4918-b11d-330a6b6cf33c",
@@ -1367,8 +1402,9 @@
       "stage": "closed",
       "url": "https://hitmarker.net/jobs/keywords-studios-video-game-tester-bengaluru-5666280",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 167
+      "checked": "2026-12-20",
+      "rank": 167,
+      "reason": "Hitmarker marks this listing closed."
     },
     {
       "id": "rockstargame-associateqatestergam",
@@ -1385,8 +1421,9 @@
       "stage": "closed",
       "url": "https://builtin.com/job/associate-qa-tester-game-functionality/8787173",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 168
+      "checked": "2026-12-20",
+      "rank": 168,
+      "reason": "Built In reports the listing was removed on 21 April 2026."
     },
     {
       "id": "pradeepit-functionalpaymenttes",
@@ -1403,8 +1440,9 @@
       "stage": "closed",
       "url": "https://freehire.me/jobs/functional-manual-payment-tester-pradeepit-consulting-services-pvt-ltd-mxvoz63b",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
-      "rank": 169
+      "checked": "2026-12-20",
+      "rank": 169,
+      "reason": "The listing was marked closed on 2 December 2026."
     },
     {
       "id": "softmasontec-12628641",
@@ -1421,7 +1459,7 @@
       "stage": "check",
       "url": "https://builtinbengaluru.in/job/qa-engineer-software-tester/12628641",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 177
     },
     {
@@ -1458,7 +1496,7 @@
       "stage": "check",
       "url": "https://www.linkedin.com/posts/nukebox-studios_nukeboxstudios-wearehiring-qatester-activity-7478786869233610752-u-e5",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 179
     },
     {
@@ -1476,7 +1514,7 @@
       "stage": "check",
       "url": "https://in.indeed.com/viewjob?jk=681b8634b14b67ab",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 180
     },
     {
@@ -1494,7 +1532,7 @@
       "stage": "check",
       "url": "https://peoplexm.ai/careers/6ae08083c63fa4b61283dd9e",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 181
     },
     {
@@ -1512,7 +1550,7 @@
       "stage": "check",
       "url": "https://getwork.org/job-details/manual-tester-8275",
       "first": "2026-12-19",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "rank": 182
     },
     {
@@ -1527,12 +1565,13 @@
       "domain": "Fintech",
       "tags": "manual API UAT",
       "match": "S",
-      "stage": "active",
+      "stage": "check",
       "url": "https://jobs.dayforcehcm.com/eci/candidateportal/jobs/841",
       "first": "2026-12-20",
       "checked": "2026-12-20",
       "rank": 52,
-      "posted": "2026-11-05"
+      "posted": "2026-11-05",
+      "reason": "November listing. The Dayforce page did not display the role or application."
     },
     {
       "id": "meraki-16725a61-c680-4f1c-8785-44b1bde6a6d7",
@@ -1546,11 +1585,12 @@
       "domain": "Fintech / AI / EdTech",
       "tags": "manual API AI",
       "match": "S",
-      "stage": "active",
+      "stage": "closed",
       "url": "https://jobs.ashbyhq.com/Meraki-Labs/16725a61-c680-4f1c-8785-44b1bde6a6d7",
       "first": "2026-12-20",
       "checked": "2026-12-20",
-      "rank": 53
+      "rank": 53,
+      "reason": "The employer’s application page returns “Job not found.” This is a different requisition from Proofline."
     },
     {
       "id": "meraki-proofline-b89e2322-a1d7-46a0-8d1f-08ce6389c8af",
@@ -1571,7 +1611,9 @@
       "rank": 54,
       "board": "Ashby/Meraki-Labs",
       "code": "b89e2322-a1d7-46a0-8d1f-08ce6389c8af",
-      "published": "2026-11-10"
+      "published": "2026-11-10",
+      "reason": "The Proofline application form was open on 20 December.",
+      "formVerified": "2026-12-20"
     },
     {
       "id": "cube-e2d3fa95-2e57-4696-8a0f-5e6739a0b0eb",
@@ -1585,11 +1627,12 @@
       "domain": "RegTech / Fintech",
       "tags": "manual API automation Playwright",
       "match": "T",
-      "stage": "active",
+      "stage": "closed",
       "url": "https://jobs.ashbyhq.com/CUBE/e2d3fa95-2e57-4696-8a0f-5e6739a0b0eb",
       "first": "2026-12-20",
       "checked": "2026-12-20",
-      "rank": 55
+      "rank": 55,
+      "reason": "The employer’s application page returns “Job not found.”"
     },
     {
       "id": "hbox-linkedin-4489014291",
@@ -1603,11 +1646,13 @@
       "domain": "Healthcare",
       "tags": "manual automation mobile Playwright",
       "match": "T",
-      "stage": "active",
+      "stage": "check",
       "url": "https://in.linkedin.com/jobs/view/junior-quality-analyst-at-hbox-4489014291",
       "first": "2026-12-20",
       "checked": "2026-12-20",
-      "rank": 56
+      "rank": 56,
+      "reason": "Freehire reports a November posting. No current employer form confirmed.",
+      "posted": "2026-11-05"
     },
     {
       "id": "ifocus-shine-20220884",
@@ -1622,7 +1667,7 @@
       "tags": "manual",
       "match": "T",
       "stage": "active",
-      "url": "https://www.shine.com/jobs/manual-qa-tester-ott/ifocus-systec-india-pvt-ltd/20220884",
+      "url": "https://www.shine.com/jobs/manual-qa-tester-ott/ifocus-systec-india-pvt-ltd/20220884?jobtype=rs&position_in_results=8",
       "first": "2026-12-20",
       "checked": "2026-12-20",
       "rank": 57

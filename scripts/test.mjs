@@ -56,6 +56,18 @@ check(!match({...item,description:desc+'3–4 years of experience in software te
 check(match({...item,description:desc+'1-2 years Proficient in defect tracking tools.'})?.exp==='1–2','associate experience')
 const out=await merge(seed,[{board:a.board,items:[{...a,description:desc+'7 years of experience'}]}],tomorrow,ok)
 check(out.jobs[0].stage==='check'&&out.jobs[0].id===seed.jobs[0].id,'hold outdated match without erasing identity')
+// Do not treat a fresh ATS read as confirmation of an older application form.
+const older={...a,published:'2026-11-22'}
+const novemberCheck=await merge({jobs:[]},[{board:a.board,items:[older]}],now,ok)
+check(novemberCheck.jobs[0].stage==='check','hold November without form evidence')
+const checkedForm={...novemberCheck.jobs[0],formVerified:'2026-12-19'}
+const safe=await merge({jobs:[checkedForm]},[{board:a.board,items:[older]}],tomorrow,ok)
+check(safe.jobs[0].stage==='active'&&safe.jobs[0].id===checkedForm.id,'confirmed older form with stable ID')
+const oldPost={...seed.jobs[0],posted:'2026-11-01',published:'2026-12-10'}
+const olderAgain=await merge({jobs:[oldPost]},feed,now,ok)
+check(olderAgain.jobs[0].stage==='check','recent republication does not change original date')
+const prevArchived={...oldPost,stage:'closed',auto:false}
+check((await merge({jobs:[prevArchived]},feed,now,ok)).jobs[0].stage==='closed','retain manual closure on refresh')
 // Existing application statuses must stay exclusive across feed changes.
 const tabs=['active','best','stretch','saved','applied','move','check','closed','hidden']
 for(const [stage,fit,normal] of [

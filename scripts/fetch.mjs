@@ -113,6 +113,7 @@ export async function merge(previous,results,now,probeRole=probe){
    const attrs={url,source,board,code,checked:day,...(published?{published}:{})}
    if(prior){
     // Never replace a stable ID on re-listing. Preserve the first seen date.
+    if(prior.url!==url)delete prior.formVerified
     Object.assign(prior,attrs)
     if(prior.auto&&!fit){
      prior.stage='check'
@@ -136,6 +137,15 @@ export async function merge(previous,results,now,probeRole=probe){
     old.stage='closed';old.archivedByFeed=true;old.checked=day;report.closed++
    }else report.unconfirmed++
   }
+ }
+ // The November 2026 review requires a working application form. A live
+ // listing alone cannot move a role from that batch back into open results.
+ for(const job of jobs){
+  if(!['active','move'].includes(job.stage))continue
+  const date=job.posted||job.published
+  if(!date?.startsWith('2026-11-')||(job.formVerified>=date&&job.formVerified<=day))continue
+  job.stage='check'
+  job.reason='November listing. Verify the application form before returning it to open jobs.'
  }
  if(!report.ok)throw Error('All feeds failed. Keeping the published snapshot.')
  return {version:1,updated:now,jobs,report}
