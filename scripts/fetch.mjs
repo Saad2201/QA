@@ -114,7 +114,13 @@ export async function merge(previous,results,now,probeRole=probe){
    if(prior){
     // Never replace a stable ID on re-listing. Preserve the first seen date.
     Object.assign(prior,attrs)
-    if(fit&&prior.auto)Object.assign(prior,fit,{title})
+    if(prior.auto&&!fit){
+     prior.stage='check'
+     prior.reason='Review required experience or automation skills'
+    }else if(fit&&prior.auto){
+     Object.assign(prior,fit,{title})
+     delete prior.reason
+    }
     else if(fit&&prior.archivedByFeed)prior.stage=fit.stage
     delete prior.archivedByFeed;delete prior.absentSince
     bind(prior);report.rechecked++;continue

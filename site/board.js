@@ -26,7 +26,7 @@ function when(s,time=false){
 function card(j){
  const a=el('article'),top=el('div','','row'),info=el('div'),actions=el('div','','actions'),chips=el('div','','tags')
  const loc=[places[j.region],j.mode].filter(t=>t&&!/^not stated$/i.test(t))
- if(j.mode?.toLowerCase().includes(places[j.region].toLowerCase()))loc.shift()
+ if(j.mode?.toLowerCase().includes(places[j.region].toLowerCase()) || (j.region==='R' && /remote/i.test(j.mode) && /India/i.test(j.mode)))loc.shift()
  const exp=/^\d/.test(j.exp)?j.exp+' yr':j.exp
  info.append(el('div',j.company,'company'),el('h2',j.title),el('p',[loc.join(' · '),exp==='Not stated'?'Experience unspecified':exp,j.pay].filter(Boolean).join('   •   '),'sub'))
  const edit=el('button',statusOf(j)?statuses[statusOf(j)]:'Track')
@@ -35,12 +35,13 @@ function card(j){
  link.href=j.url;link.target='_blank';link.rel='noopener noreferrer'
  actions.append(edit,link)
  top.append(info,actions)
- const fresh=Date.now()-Date.parse(j.first)
- if(fresh>=0&&fresh<48*3600e3)chips.append(el('span','Newly found','tag new'))
+ const fresh=Date.now()-Date.parse(j.first+'T00:00:00+05:30')
+ if(j.stage!=='closed'&&fresh>=0&&fresh<48*3600e3)chips.append(el('span','Newly found','tag new'))
  if(j.stage==='active')chips.append(el('span',ratings[j.match],'tag '+j.match))
  else chips.append(el('span',tabs[j.stage],'tag T'))
  for(const tag of new Set([j.domain,...j.tags.split(' ')]))if(tag)chips.append(el('span',tag[0].toUpperCase()+tag.slice(1),'tag'))
  const dates=[j.source,j.posted?'Posted '+when(j.posted):j.published?'Last published '+when(j.published):'', 'First seen '+when(j.first),j.checked?'Checked '+when(j.checked):'']
+ if(j.reason)dates.push(j.reason)
  if(j.absentSince)dates.push('Listing missing from latest feed • recheck pending')
  if(Date.now()-Date.parse(j.checked)>30*86400000)dates.push('Older link • confirm availability')
  a.append(top,chips,el('small',dates.filter(Boolean).join('   ·   ')))
@@ -115,7 +116,7 @@ function openVault(){
   $('unlock').hidden=!!secret;$('manage').hidden=!secret;$('restore').hidden=!!secret||!!current
   $('repeat').hidden=!!current
   $('access').textContent=current?'Unlock':'Create private tracker'
-  $('guide').textContent=secret?'Changes are saved on this browser. Use an encrypted backup to move to another device.':current?'Enter your passphrase to load saved jobs and notes on this browser.':'Choose at least 12 characters. The passphrase cannot be recovered. This browser starts with an empty tracker, separate from any other site.'
+  $('guide').textContent=secret?'Changes are saved on this browser. Use an encrypted backup to move to another device.':current?'Enter your passphrase to load saved jobs and notes on this browser. Until you unlock it, all public listings remain visible, including jobs you marked NA.':'Choose at least 12 characters. The passphrase cannot be recovered. This browser starts with an empty tracker, separate from any other site.'
   $('error').textContent='';$('upload').value='';restore=null
   $('vault').showModal()
  }catch{$('message').textContent='Allow browser storage to use the private tracker.'}

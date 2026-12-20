@@ -14,7 +14,7 @@ export function geo(location,workplace=''){
  const onsite=/hybrid|on[ -]?site|in[ -]?office|office.based/i
  const remote=local.some(v=>/\bremote\b/i.test(v+' '+w)&&!onsite.test(v+' '+w)&&!/\b(non|no|not)[ -]remote\b/i.test(v))
  const where=local.join(' · '), area=/bengaluru|bangalore/i.test(where)?'B':/mysore|mysuru/i.test(where)?'M':/karnataka|hubballi|hubli|dharwad|mangaluru|mangalore|udupi|belagavi|belgaum|manipal|shivamogga|tumakuru/i.test(where)?'K':'O'
- if(remote)return {region:'R',mode:'Remote · '+where.slice(0,90),stage:'active'}
+ if(remote)return {region:'R',mode:/remote/i.test(where)?where.slice(0,90):'Remote · '+where.slice(0,90),stage:'active'}
  if(area==='O' && !where.replace(/\b(india|hybrid|on[ -]?site|in|remote)\b/gi,'').match(/[a-z]/i))return
  return {region:area,mode:where.slice(0,85)+(!w||/unspecified/i.test(w)?'':' · '+w),stage:area==='O'?'move':'active'}
 }
@@ -27,6 +27,8 @@ export function match(item){
  if(/(?:call monitoring|call quality|voice process|quality of calls|unpaid|without (?:a )?stipend|pay (?:a )?(?:registration|training) fee|training fees? (?:of|required)|placement fees? (?:of|required)|no compensation|commission.only)/i.test(full))return
  if(/\b(intern(ship)?|trainee|apprentice)\b/i.test(full) && !/paid (?:intern|trainee|apprentice)|stipend.{0,25}(?:₹|INR|Rs\.?|\$|\d)|(?:₹|INR|Rs\.?|\$)\s*\d|competitive (?:salary|stipend)/i.test(full))return
  if(/(?:architect|design|build|create|own|develop|implement|maintain|lead)\w*[^.;]{0,55}(?:test|automation|playwright|selenium)\s+(?:automation\s+|test\s+)?framework|frameworks? (?:from scratch|development|ownership)|expert (?:in|with) (?:playwright|selenium)/i.test(d))return
+ if(/\b(?:[1-9](?:\s*[-–]\s*\d+)?\+?\s*(?:years?|yrs?)\s+(?:of\s+)?(?:professional\s+|hands[- ]on\s+|relevant\s+)?(?:experience\s+(?:in|with)\s+)?(?:qa automation|automated testing|test automation|automation testing|playwright|selenium))\b/i.test(d))return
+ if(/\bSDET\b/i.test(title)&&!/\b(jr|junior|graduate|intern|trainee)\b/i.test(title))return
  const manual=/\b(manual|functional testing|regression|exploratory|acceptance testing|UAT|test cases?|smoke test|game testing)\b/i.test(d)
  const pw=/\bplaywright\b/i.test(full), api=/\b(postman|RESTful?|API testing|API tests?|swagger)\b/i.test(d)
  if(!manual&&!pw&&!api)return
@@ -35,9 +37,9 @@ export function match(item){
  const durations=[...full.replace(/[–—−]/g,'-').matchAll(/\b(\d{1,2}(?:\.\d)?)\s*\+?\s*(?:[-–]|\bto\b)?\s*(\d{1,2})?\s*\+?\s*(?:years?|yrs?)\b/gi)]
  const ranges=durations.filter(m=>{
    const context=full.slice(Math.max(0,m.index-60),m.index+m[0].length+70)
-   return /experience|testing|software QA|automation|manual|playwright|quality assurance|minimum|at least|\bQA\b/i.test(context)&&!/years? (?:ago|old|in business)|founded|our history|for over \d+ years/i.test(context)
+   return /experience|testing|software QA|automation|manual|playwright|quality assurance|defect tracking|minimum|at least|\bQA\b/i.test(context)&&!/years? (?:ago|old|in business)|founded|our history|for over \d+ years/i.test(context)
  })
- if(ranges.some(m=>Number(m[1])>=4))return
+ if(ranges.some(m=>Number(m[1])>=4 || (Number(m[1])>=3 && /automation|playwright|selenium|sdet/i.test(full))))return
  if(/\b(?:four|five|six|seven|eight|nine|ten)\+?\s+years? (?:of )?(?:relevant |professional |software |testing |qa )*experience/i.test(full))return
  const m=ranges.sort((a,b)=>Number(b[1])-Number(a[1]))[0]
  if(!m&&!/\b(entry.level|junior|jr|fresher|intern|trainee|associate|graduate)\b/i.test(title))return
