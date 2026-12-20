@@ -1,5 +1,6 @@
 import {match,geo,keys} from './match.mjs'
 import {normalize,endpoint,merge,probe,list,trusted} from './fetch.mjs'
+import {inView} from '../site/views.js'
 let n=0
 function check(truth,label){if(!truth)throw Error(label);n++}
 const desc='Manual testing of web applications and regression test cases with Postman and Jira. Write acceptance tests and track issues. '
@@ -55,4 +56,17 @@ check(!match({...item,description:desc+'3–4 years of experience in software te
 check(match({...item,description:desc+'1-2 years Proficient in defect tracking tools.'})?.exp==='1–2','associate experience')
 const out=await merge(seed,[{board:a.board,items:[{...a,description:desc+'7 years of experience'}]}],tomorrow,ok)
 check(out.jobs[0].stage==='check'&&out.jobs[0].id===seed.jobs[0].id,'hold outdated match without erasing identity')
+// Existing application statuses must stay exclusive across feed changes.
+const tabs=['active','best','stretch','saved','applied','move','check','closed','hidden']
+for(const [stage,fit,normal] of [
+ ['active','S','active,best'],['active','G','active,best'],['active','T','active,stretch'],
+ ['move','S','move'],['check','G','check'],['closed','T','closed']
+]){
+ const job={stage,match:fit}
+ const views=status=>tabs.filter(view=>inView(job,view,status))
+ for(const status of [2,3,4,5])check(views(status).join() === 'applied',stage+' application status '+status)
+ check(views(6).join()==='hidden',stage+' NA')
+ check(views(0).join()===normal,stage+' restored')
+ check(views(1).filter(v=>v!=='saved').join()===normal&&views(1).includes('saved'),stage+' saved')
+}
 console.log(n+' checks passed')

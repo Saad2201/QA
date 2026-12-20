@@ -2,7 +2,7 @@
 
 [Open the board](https://saad2201.github.io/QA/) · [Refresh and deployment logs](https://github.com/Saad2201/QA/actions/workflows/qa.yml)
 
-The public site lists software testing roles in India. Open **Private tracker** to create a passphrase and save a status, an application timeline or a note locally. Unlock it on return to hide NA roles and sort applied roles last. Backups are encrypted. Restore into an empty browser using the same passphrase. There is no password reset, server-side tracker, or automatic device sync. Backups must stay out of Git.
+The public site lists software testing roles in India. Open **Private tracker** to create a passphrase and save a status, an application timeline or a note locally. Unlock it on return to see your filtered lists. Applied, Interview, Offer and Rejected appear only in Applied. NA roles appear only in NA. Choose Not applied or Saved to return a job to its current listing category. Backups are encrypted. Restore into an empty browser using the same passphrase. There is no password reset, server-side tracker, or automatic device sync. Backups must stay out of Git.
 
 ## Refreshes
 

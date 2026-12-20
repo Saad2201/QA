@@ -1,4 +1,4 @@
-'use strict'
+import {inView} from './views.js'
 const $=id=>document.getElementById(id)
 const el=(type,value='',cls='')=>{const node=document.createElement(type);node.textContent=value;if(cls)node.className=cls;return node}
 const places={R:'Remote India',B:'Bengaluru',M:'Mysuru',K:'Karnataka',O:'Relocation',U:'Check location'}
@@ -8,15 +8,9 @@ const tabs={active:'All jobs',best:'Strong & good',stretch:'Stretch',saved:'Save
 let jobs=[],view='active',records={},secret=null,editing=null,pending=null,loaded='',refreshing=false
 const record=j=>Object.hasOwn(records,j.id)?records[j.id]:{s:0,n:'',log:[]}
 const statusOf=j=>record(j).s
-function belongs(j,v){
- const s=statusOf(j)
- if(v==='hidden')return s===6
- if(s===6)return false
- if(v==='applied')return s>=2&&s<=5
- if(v==='saved')return s===1
- if(v==='best')return j.stage==='active'&&j.match!=='T'
- if(v==='stretch')return j.stage==='active'&&j.match==='T'
- return j.stage===v
+const belongs=(j,v)=>inView(j,v,statusOf(j))
+function hasTracker(){
+ try{return localStorage.getItem(storageKey)!==null}catch{return false}
 }
 function when(s,time=false){
  if(!s)return ''
@@ -50,7 +44,8 @@ function card(j){
 function render(){
  const active=jobs.filter(j=>belongs(j,'active'))
  $('stats').replaceChildren(...[['Open positions',active.length],['Strong & good',active.filter(j=>j.match!=='T').length],['Remote India',active.filter(j=>j.region==='R').length],['In Karnataka',active.filter(j=>'BMK'.includes(j.region)).length]].map(([name,n])=>{const box=el('div','','stat');box.append(el('b',String(n)),name);return box}))
- $('lock').textContent=secret?'Tracker unlocked':'Private tracker'
+ const locked=!secret&&hasTracker()
+ $('lock').textContent=secret?'Tracker unlocked':locked?'Unlock tracker':'Private tracker'
  $('views').replaceChildren(...Object.entries(tabs).map(([key,label])=>{
   const hidden=!secret&&['applied','saved','hidden'].includes(key)
   const b=el('button',label+(hidden?'': ' '+jobs.filter(j=>belongs(j,key)).length))
@@ -60,10 +55,10 @@ function render(){
  }))
  const query=$('search').value.toLowerCase().trim().split(/\s+/),sort=$('order').value
  const shown=jobs.filter(j=>belongs(j,view)&&(!$('area').value||$('area').value===j.region)&&(!$('role').value||j.tags.toLowerCase().split(' ').includes($('role').value.toLowerCase()))&&query.every(q=>[j.title,j.company,j.domain,j.tags,j.mode,j.exp,places[j.region],j.source].join(' ').toLowerCase().includes(q)))
- const score=j=>({R:0,B:1,M:2,K:3}[j.region]??4),applied=j=>Number(statusOf(j)>=2&&statusOf(j)<=5)
+ const score=j=>({R:0,B:1,M:2,K:3}[j.region]??4)
  const byFit=j=>'SGT'.indexOf(j.match)
- shown.sort((a,b)=>applied(a)-applied(b)||(sort==='new'?b.first.localeCompare(a.first):sort==='remote'?score(a)-score(b):byFit(a)-byFit(b))||score(a)-score(b)||b.first.localeCompare(a.first)||a.rank-b.rank)
- $('count').textContent=shown.length+' '+(shown.length===1?'role':'roles')+(secret?' · private tracker on':' · public listings')
+ shown.sort((a,b)=>(sort==='new'?b.first.localeCompare(a.first):sort==='remote'?score(a)-score(b):byFit(a)-byFit(b))||score(a)-score(b)||b.first.localeCompare(a.first)||a.rank-b.rank)
+ $('count').textContent=shown.length+' '+(shown.length===1?'role':'roles')+(secret?' · private tracker on':locked?' · Unlock tracker to hide applied and NA jobs':' · public listings')
  $('list').replaceChildren(...(shown.length?shown.map(card):[el('p','No jobs in this view. Try another tab or clear the filters.','empty')]))
 }
 function reset(){for(const id of ['search','area','role'])$(id).value='';render()}
@@ -116,7 +111,7 @@ function openVault(){
   $('unlock').hidden=!!secret;$('manage').hidden=!secret;$('restore').hidden=!!secret||!!current
   $('repeat').hidden=!!current
   $('access').textContent=current?'Unlock':'Create private tracker'
-  $('guide').textContent=secret?'Changes are saved on this browser. Use an encrypted backup to move to another device.':current?'Enter your passphrase to load saved jobs and notes on this browser. Until you unlock it, all public listings remain visible, including jobs you marked NA.':'Choose at least 12 characters. The passphrase cannot be recovered. This browser starts with an empty tracker, separate from any other site.'
+  $('guide').textContent=secret?'Changes are saved on this browser. Use an encrypted backup to move to another device.':current?'Enter your passphrase to load saved jobs and notes on this browser. Until you unlock it, all public listings remain visible, including jobs you applied to or marked NA.':'Choose at least 12 characters. The passphrase cannot be recovered. This browser starts with an empty tracker, separate from any other site.'
   $('error').textContent='';$('upload').value='';restore=null
   $('vault').showModal()
  }catch{$('message').textContent='Allow browser storage to use the private tracker.'}
@@ -190,6 +185,11 @@ $('track').onsubmit=async e=>{
   const value=await pack(next,key,salt)
   if(secret!==key||!$('editor').open)return
   persist(value,expected);records=next;$('editor').close();render()
+  if(inView(j,'applied',s)&&!inView(j,'applied',r.s)){
+   const notice=el('span','Moved to Applied.')
+   $('message').replaceChildren(notice)
+   setTimeout(()=>notice.remove(),4000)
+  }
  }catch{$('saveError').textContent='Could not save. Check browser storage or reload if another tab made changes.'}
  finally{$('save').disabled=false}
 }
