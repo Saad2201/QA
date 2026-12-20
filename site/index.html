@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'self'; img-src 'self' data:">
+<title>QA Jobs · India</title>
+<link rel="stylesheet" href="./board.css">
+<script defer src="./board.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><strong class="brand"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#8ce5c8"/><path d="M11 18l5 5 10-11M21 23l5 5" fill="none" stroke="#102638" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></svg>QA Jobs <span>India</span></strong>
+<button id="lock">Private tracker</button></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="kicker">SOFTWARE TESTING</div><h1>Find your next QA role</h1><p>Remote across India and on-site or hybrid in Karnataka.</p></div><button id="reload">↻ Check for updates</button></section>
+<div id="stats" aria-label="Job counts"></div>
+<details id="health"><summary id="sync">Loading listings…</summary><p id="report"></p></details>
+<nav id="views" aria-label="Job lists"></nav>
+<div id="tools"><input id="search" aria-label="Search jobs" type="search" placeholder="Search role, company or skill…">
+<select id="area" aria-label="Location"><option value="">All locations</option><option value="R">Remote India</option><option value="B">Bengaluru</option><option value="M">Mysuru</option><option value="K">Other Karnataka</option><option value="O">Relocation</option><option value="U">Unconfirmed</option></select>
+<select id="role" aria-label="Skill"><option value="">All skills</option><option>Manual</option><option>API</option><option>UAT</option><option>Playwright</option><option>Automation</option><option>Mobile</option></select>
+<select id="order" aria-label="Sort"><option value="fit">Best match</option><option value="new">Newest found</option><option value="remote">Remote first</option></select></div>
+<div class="bar result"><span id="count" aria-live="polite"></span><button id="reset" class="plain">Clear filters</button></div>
+<div id="message" role="status"></div><div id="list"></div>
+<footer>Follow each employer’s link to check requirements and apply. No applications are sent from this site. Tracker data stays encrypted in this browser. Export a backup before clearing browser data or changing devices.</footer>
+</main>
+<dialog id="vault"><div class="bar"><h2>Private tracker</h2><button data-close aria-label="Close">×</button></div>
+<p id="guide"></p>
+<form id="unlock"><label>Passphrase <input type="password" id="password" autocomplete="current-password" required></label>
+<label id="repeat">Repeat passphrase <input id="password2" type="password" autocomplete="new-password"></label>
+<button id="access" class="primary">Unlock</button></form>
+<div id="manage"><button id="backup">Export backup</button> <button id="lockNow">Lock now</button></div>
+<label id="restore">Restore an encrypted backup in an empty browser<input type="file" id="upload" accept=".json,application/json"></label>
+<p id="error" role="alert"></p>
+</dialog>
+<dialog id="editor"><div class="bar"><h2 id="job"></h2><button data-close aria-label="Close">×</button></div>
+<form id="track"><label>Application status<select id="status"></select></label><label>Private notes<textarea rows="5" maxlength="5000" id="note"></textarea></label>
+<p id="history"></p><p id="saveError" role="alert"></p><button class="primary" id="save">Save changes</button></form></dialog>
+</body></html>

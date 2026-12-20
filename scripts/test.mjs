@@ -1,0 +1,52 @@
+import {match,geo,keys} from './match.mjs'
+import {normalize,endpoint,merge,probe,list,trusted} from './fetch.mjs'
+let n=0
+function check(truth,label){if(!truth)throw Error(label);n++}
+const desc='Manual testing of web applications and regression test cases with Postman and Jira. Write acceptance tests and track issues. '
+const item={title:'QA Engineer',location:'Remote - India',description:desc+'2-4 years of professional testing experience.'}
+check(match(item)?.match==='S','manual match')
+for(const location of ['APAC','Worldwide','Remote','New York','US Remote','Indianapolis','Indiana','Remote - UK'])check(!match({...item,location}),'wrong location '+location)
+check(geo('Bangalore, India','Hybrid').region==='B','hybrid')
+check(geo('Mysore, India').region==='M','mysore')
+check(geo('Pune, India').stage==='move','move')
+check(geo('India','Remote').region==='R','India')
+check(geo('Remote - US; Bengaluru, India').region==='B','remote scope')
+for(const suffix of ['4+ years of QA experience','5 to 8 years of experience','Minimum 10 years QA','Develop automated test frameworks','Own the Playwright framework','Training fee required','Unpaid internship','Four years of QA experience','At least 4 yrs in manual testing'])check(!match({...item,description:desc+suffix}),suffix)
+check(!match({...item,title:'QA Intern'}),'intern pay unknown')
+check(match({...item,title:'QA Intern',description:desc+'Paid internship using Playwright'}),'paid internship')
+check(!match({...item,title:'Senior QA Engineer'}),'seniority')
+check(!match({...item,title:'Supplier Quality Engineer'}),'manufacturing')
+check(!match({...item,title:'QA Analyst',description:desc+'Call monitoring and voice process.'}),'call centre')
+const raw={id:4971,title:'QA Engineer',absolute_url:'https://job-boards.greenhouse.io/example/jobs/4971?ref=x',content:desc+'1 to 3 years in manual testing.',location:{name:'Bengaluru, India'},updated_at:'2026-10-10'}
+const a=normalize('Greenhouse','example','Example',raw)
+check(!a.published && trusted(a),'Greenhouse updated date is not posted')
+check(!trusted({...a,url:'https://job-boards.greenhouse.io.evil.com/example/jobs/4971'}),'unsafe host')
+const ash=normalize('Ashby','demo','Demo',{id:'abcd',title:'QA Analyst',jobUrl:'https://jobs.ashbyhq.com/demo/abcd',descriptionPlain:item.description,location:'India',workplaceType:'Remote',publishedAt:'2026-02-01T01:00:00Z'})
+check(ash.published==='2026-02-01'&&trusted(ash)&&match(ash)?.region==='R','ashby')
+check(!normalize('Ashby','demo','Demo',{isListed:false}),'unlisted')
+const lever={id:'defg',text:'QA Analyst',categories:{location:'India'},workplaceType:'remote',descriptionPlain:desc,lists:[{content:'2+ years of QA experience'}],hostedUrl:'https://jobs.lever.co/test/defg'}
+const l=normalize('Lever','test','Test',lever)
+check(match(l)?.exp==='2+'&&trusted(l),'lever')
+const pages=await list('Lever','test','Test',async url=>({ok:true,json:async()=>url.includes('skip=100')?[lever]:Array.from({length:100},(_,i)=>({...lever,id:'test'+i}))}))
+check(pages.length===101,'pagination')
+check(await probe(a,async()=>({status:503,ok:false}))==='unknown','transient')
+const now='2026-12-19T10:00:00Z',tomorrow='2026-12-20T10:00:00Z',later='2026-12-21T10:00:00Z'
+const feed=[{board:a.board,items:[a]}],ok=async()=>'ok',gone=async()=>'gone'
+const seed=await merge({jobs:[]},feed,now,ok)
+check(seed.report.added===1,'add')
+const same=await merge(seed,feed,tomorrow,ok)
+check(same.jobs.length===1&&same.jobs[0].first===now.slice(0,10),'stable ID')
+const unverified=await merge({jobs:[]},feed,now,async()=>'unknown')
+check(unverified.jobs.length===0,'link required')
+let failed=false
+try{await merge(seed,[{board:a.board,error:true}],now,ok)}catch{failed=true}
+check(failed,'total failure')
+const missing=[{board:a.board,items:[]}]
+const absent=await merge(seed,missing,tomorrow,gone)
+check(absent.jobs[0].stage==='active','single absence')
+check((await merge(absent,missing,later,async()=>'unknown')).jobs[0].stage==='active','temporary failure')
+const archived=await merge(absent,missing,later,gone)
+check(archived.jobs[0].stage==='closed','confirmed gone')
+const relisted=await merge(archived,feed,later,ok)
+check(relisted.jobs[0].stage==='active'&&relisted.jobs[0].id===seed.jobs[0].id,'relist')
+console.log(n+' checks passed')

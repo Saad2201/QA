@@ -1,0 +1,58 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#09131f;--card:#101f31;--line:#28394e;--ink:#f0f5fa;--soft:#acbfd4;--green:#8ce5c8;--gold:#f6cc83;--blue:#a3c4ff}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+.wrap{width:min(1140px,93%);margin:auto}
+.bar,.hero,.row,.actions,.tags,.brand{display:flex;align-items:center;gap:12px}
+.bar,.hero,.row{justify-content:space-between}
+header{border-bottom:1px solid var(--line);background:#0d1928}
+header .bar{min-height:74px}
+.brand{font-size:19px;letter-spacing:-.5px}
+.brand span{font-weight:400;color:var(--soft);padding-left:12px;border-left:1px solid #486079;font-size:15px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,4vw,43px);letter-spacing:-1.5px;line-height:1.2;margin:8px 0}
+h2{font-size:20px;line-height:1.35}
+.hero{padding:36px 0 26px;flex-wrap:wrap}
+.kicker{font-size:11px;letter-spacing:2.2px;color:var(--green);font-weight:750}
+p,.result,small,footer,#health{color:var(--soft)}
+button,input,select,textarea,a{font:inherit;color:inherit;border:1px solid var(--line);border-radius:9px;background:#122337;padding:10px 14px;min-width:0}
+button,a,summary,select{cursor:pointer}
+button,a{font-size:14px;font-weight:600;text-decoration:none}
+button:hover,a:hover,select:hover{border-color:var(--green)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.primary{color:#0a2d2e;background:var(--green);border-color:transparent}
+.primary:hover{background:#bbf4e2}
+.plain{border:none;background:none;color:var(--blue);padding:6px 0}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 20px;color:var(--soft);font-size:14px}
+.stat b{display:block;color:var(--ink);font-size:32px;letter-spacing:-1px;line-height:1.3}
+.stat:nth-child(2) b{color:var(--green)}
+#health{margin:15px 0 14px;font-size:13px}
+#health p{padding:8px 0;overflow-wrap:anywhere}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:18px}
+nav button{white-space:nowrap;color:var(--soft);background:transparent;border:0;border-radius:0;border-bottom:3px solid transparent;padding:13px}
+nav button[aria-pressed=true]{color:var(--green);border-color:currentColor}
+#tools{display:grid;gap:10px;grid-template-columns:2fr 1fr .8fr .9fr}
+::placeholder{color:#a6b9cf}
+.result{font-size:14px;margin:12px 0}
+article,.empty{padding:21px 24px;border-radius:15px;background:var(--card);border:1px solid var(--line);margin-bottom:12px;overflow-wrap:anywhere}
+article:hover{border-color:#44617d}
+.row{align-items:flex-start;flex-wrap:wrap}
+.row>div:first-child{flex:1 1 380px}
+.company{color:var(--blue);font-weight:600;font-size:14px;margin-bottom:5px}
+.sub{margin:6px 0 0;font-size:14px}
+.tags{gap:7px;flex-wrap:wrap;margin:14px 0 12px}
+.tag{color:#c3d7ee;background:#1b3046;font-size:12px;font-weight:600;padding:4px 10px;border-radius:7px}
+.S,.new{background:#133b37;color:var(--green)}
+.T{color:var(--gold);background:#392e21}
+.G{background:#203657;color:#b6d1ff}
+small{font-size:12px}
+.actions{gap:9px;flex-wrap:wrap}
+#message,#error,#saveError{color:var(--gold)}
+#message:not(:empty){padding-bottom:12px}
+footer{padding:18px 0 48px;font-size:13px}
+dialog{width:min(460px,94%);border:1px solid #466580;border-radius:16px;background:var(--card);color:inherit;padding:23px}
+dialog::backdrop{background:#020914cb}
+dialog p,dialog label{display:block;margin:14px 0;font-size:14px}
+dialog input,dialog textarea,dialog select{display:block;width:100%;margin-top:6px}
+dialog [hidden]{display:none}
+@media(max-width:730px){.hero{padding:22px 0 18px}.hero p{font-size:14px}#stats,#tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:11px 14px}.stat b{font-size:26px}#search,#order{grid-column:span 2}article{padding:16px}.actions{order:3;width:100%}.actions>*{text-align:center;flex:1}h2{font-size:18px}.brand{gap:7px;font-size:16px}header button{padding:9px;font-size:13px}.brand span{padding-left:7px}.row>div:first-child{flex-basis:100%}}

@@ -1,0 +1,5 @@
+node_modules/
+.env*
+*.backup.json
+*.local.json
+site/jobs.tmp
