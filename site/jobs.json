@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T14:58:17.394Z",
+  "updated": "2026-12-22T20:53:44.253Z",
   "jobs": [
     {
       "id": "tolication-1428",
@@ -2762,17 +2762,18 @@
   ],
   "report": {
     "attempted": 87,
-    "ok": 84,
-    "scanned": 7563,
+    "ok": 83,
+    "scanned": 7517,
     "added": 0,
     "closed": 0,
     "unconfirmed": 0,
     "failed": [
+      "Lever/kobie",
       "Ashby/APEXX",
       "Ashby/opendr",
       "Ashby/pod-network"
     ],
-    "rechecked": 9,
+    "rechecked": 8,
     "reviewedAdded": 0
   }
 }
