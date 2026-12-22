@@ -1,6 +1,7 @@
 import {match,geo,keys} from './match.mjs'
 import {normalize,endpoint,merge,probe,list,trusted} from './fetch.mjs'
 import {inView} from '../site/views.js'
+import {appendReviewed,readReviewed} from './reviewed.mjs'
 let n=0
 function check(truth,label){if(!truth)throw Error(label);n++}
 const desc='Manual testing of web applications and regression test cases with Postman and Jira. Write acceptance tests and track issues. '
@@ -81,4 +82,25 @@ for(const [stage,fit,normal] of [
  check(views(0).join()===normal,stage+' restored')
  check(views(1).filter(v=>v!=='saved').join()===normal&&views(1).includes('saved'),stage+' saved')
 }
+// Review batches are immutable public data. A replay cannot replace a prior role.
+const sample={id:'example-qa',company:'Sample',title:'QA Analyst',region:'B',mode:'On-site',
+ exp:'1–3',source:'Indeed',domain:'Software',tags:'manual',match:'G',stage:'active',
+ url:'https://in.indeed.com/viewjob?jk=abc123',first:'2026-12-19',checked:'2026-12-19'}
+const firstPass=appendReviewed(seed,[sample])
+check(firstPass.jobs.length===2&&firstPass.jobs[1].rank===2&&seed.jobs.length===1,'append with rank')
+const replay=appendReviewed(firstPass,[{...sample,title:'Changed'}, {...sample,id:'alias',url:'https://example.org/jobs/2'},
+ {...sample,id:'mobile',title:'Test Engineer',url:'https://in.indeed.com/m/viewjob?jk=abc123'}])
+check(JSON.stringify(firstPass)===JSON.stringify(replay),'stable ID, title and provider dedupe')
+for(const change of [{notes:'test'},{status:'test'},{stage:'applied'},{url:'https://example.org/jobs?token=x'},
+ {url:'https://example.org/jobs#private'},{checked:'2026-02-30'},{region:'O'}]){
+ let rejected=false
+ try{appendReviewed(seed,[{...sample,...change}])}catch{rejected=true}
+ check(rejected,'invalid data must not pass review')
+}
+const fallback=await merge(firstPass,[{board:'offline',error:true}],now,ok,1)
+check(!fallback.report.ok&&fallback.jobs.length===2,'retain prior jobs and publish reviewed additions during outage')
+const batches=await readReviewed()
+const combined=appendReviewed({jobs:[]},batches)
+check(combined.jobs.length===batches.length,'no duplicates across review batches')
+check(appendReviewed(combined,batches).jobs.length===batches.length,'batch replay')
 console.log(n+' checks passed')

@@ -10,7 +10,13 @@ The default branch workflow runs on changes to the code or site, on manual dispa
 
 The source configuration in `scripts/boards.json` lists employer boards to try. Empty, blocked and unavailable sources appear in the refresh report. The script reads Greenhouse, Lever and Ashby public job feeds, filters full descriptions, checks role URLs, and only stores public fields. Matches use a junior manual QA profile with basic API/SQL and beginner Playwright. Review the employer's description before applying. Geography is based on job locations. Locations outside Karnataka appear separately. Published and first-seen dates differ. No automated application or sign-in is used.
 
-Only supported ATS jobs can be refreshed automatically. Other initial links retain their individual check dates. Previous jobs are retained on outages. A tracked role can be archived after at least 24 hours missing from successful feed checks plus a 404 or 410. One failed feed will not erase jobs. If all fail, the workflow fails and the previous site remains. The GitHub Actions token commits only `site/jobs.json` on successful refresh. No additional tokens or API keys are needed.
+## Reviewed listings
+
+Roles found outside those feeds can be added by committing one new JSON array to `scripts/reviewed/YYYY-MM-DD-HHMM.json` on main (IST, optional lowercase alphanumeric suffix after a dash). Use a new file for each batch. Compare against both the snapshot and pending batches by URL, requisition and employer, role and location. Keep the original ID when a posting reappears. Pushes start the normal build, publication and live browser check.
+
+Each row holds only public job information. Use a public slug for `id`, a direct HTTPS job URL, and the fields in the example batch. `first` is the first recorded discovery date when known, otherwise the day first listed here. `checked` is the last review attempt. Only use `posted` for a known original date and `published` for a dated republication. Keep uncertain routes in `check` with a reason. Use `move` for relocation. Use region R only for explicit India remote eligibility. The importer assigns ranks, skips duplicate listings, and leaves previously imported rows in place. Never include personal information, application data, account links or URL tracking parameters.
+
+Only supported ATS jobs can be refreshed automatically. Other initial links retain their individual check dates. Previous jobs are retained on outages. A tracked role can be archived after at least 24 hours missing from successful feed checks plus a 404 or 410. One failed feed will not erase jobs. If all feeds fail, a new reviewed batch can still be published with the previous listings. Without new entries the workflow fails and the previous site remains. The GitHub Actions token commits only `site/jobs.json` on successful refresh. No additional tokens or API keys are needed.
 
 ## Development
 

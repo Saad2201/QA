@@ -88,7 +88,7 @@ export async function probe(j,request=get){
   return 'ok'
  }catch(e){return unknown(e.name)}
 }
-export async function merge(previous,results,now,probeRole=probe){
+export async function merge(previous,results,now,probeRole=probe,reviewedAdded=0){
  const day=now.slice(0,10),jobs=previous.jobs.map(j=>({...j})),index=new Map()
  const bind=j=>keys(j).forEach(k=>index.set(k,j))
  jobs.forEach(bind)
@@ -147,6 +147,6 @@ export async function merge(previous,results,now,probeRole=probe){
   job.stage='check'
   job.reason='November listing. Verify the application form before returning it to open jobs.'
  }
- if(!report.ok)throw Error('All feeds failed. Keeping the published snapshot.')
+ if(!report.ok&&!reviewedAdded)throw Error('All feeds failed. Keeping the published snapshot.')
  return {version:1,updated:now,jobs,report}
 }
