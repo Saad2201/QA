@@ -69,11 +69,16 @@ const olderAgain=await merge({jobs:[oldPost]},feed,now,ok)
 check(olderAgain.jobs[0].stage==='check','recent republication does not change original date')
 const prevArchived={...oldPost,stage:'closed',auto:false}
 check((await merge({jobs:[prevArchived]},feed,now,ok)).jobs[0].stage==='closed','retain manual closure on refresh')
+const reviewedOld={...seed.jobs[0],stage:'archived',reason:'Older listing'}
+const repeated=await merge({jobs:[reviewedOld]},feed,tomorrow,ok)
+check(repeated.jobs.length===1&&repeated.jobs[0].stage==='archived','feed replay respects manual archive')
+const outage=await merge({jobs:[reviewedOld]},missing,tomorrow,gone)
+check(outage.jobs[0].stage==='archived'&&!outage.jobs[0].absentSince,'archive is not an employer closure')
 // Existing application statuses must stay exclusive across feed changes.
-const tabs=['active','best','stretch','saved','applied','move','check','closed','hidden']
+const tabs=['active','best','stretch','saved','applied','move','check','closed','archived','hidden']
 for(const [stage,fit,normal] of [
  ['active','S','active,best'],['active','G','active,best'],['active','T','active,stretch'],
- ['move','S','move'],['check','G','check'],['closed','T','closed']
+ ['move','S','move'],['check','G','check'],['closed','T','closed'],['archived','G','archived']
 ]){
  const job={stage,match:fit}
  const views=status=>tabs.filter(view=>inView(job,view,status))

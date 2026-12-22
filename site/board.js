@@ -4,7 +4,7 @@ const el=(type,value='',cls='')=>{const node=document.createElement(type);node.t
 const places={R:'Remote India',B:'Bengaluru',M:'Mysuru',K:'Karnataka',O:'Relocation',U:'Check location'}
 const ratings={S:'Strong match',G:'Good match',T:'Stretch'}
 const statuses=['Not applied','Saved','Applied','Interview','Offer','Rejected','NA']
-const tabs={active:'All jobs',best:'Strong & good',stretch:'Stretch',saved:'Saved',applied:'Applied',move:'Relocation',check:'Needs verification',closed:'Closed',hidden:'NA'}
+const tabs={active:'All jobs',best:'Strong & good',stretch:'Stretch',saved:'Saved',applied:'Applied',move:'Relocation',check:'Needs verification',closed:'Closed',archived:'Archived',hidden:'NA'}
 let jobs=[],view='active',records={},secret=null,editing=null,pending=null,loaded='',refreshing=false
 const record=j=>Object.hasOwn(records,j.id)?records[j.id]:{s:0,n:'',log:[]}
 const statusOf=j=>record(j).s
@@ -30,7 +30,7 @@ function card(j){
  actions.append(edit,link)
  top.append(info,actions)
  const fresh=Date.now()-Date.parse(j.first+'T00:00:00+05:30')
- if(j.stage!=='closed'&&fresh>=0&&fresh<48*3600e3)chips.append(el('span','Newly found','tag new'))
+ if(['active','move'].includes(j.stage)&&fresh>=0&&fresh<48*3600e3)chips.append(el('span','Newly found','tag new'))
  if(j.stage==='active')chips.append(el('span',ratings[j.match],'tag '+j.match))
  else chips.append(el('span',tabs[j.stage],'tag T'))
  for(const tag of new Set([j.domain,...j.tags.split(' ')]))if(tag)chips.append(el('span',tag[0].toUpperCase()+tag.slice(1),'tag'))
@@ -74,7 +74,7 @@ async function refresh(manual=false){
   if(data.version!==1||!data.jobs?.length||data.jobs.some(j=>!/^https:\/\/[^/]+\//i.test(j.url)||!Object.hasOwn(places,j.region)||!Object.hasOwn(ratings,j.match)||!j.id||!j.title||!j.company||typeof j.tags!=='string'))throw Error()
   const same=loaded===data.updated
   jobs=data.jobs;loaded=data.updated
-  $('sync').textContent=r?'Last refresh '+when(loaded,true)+' · '+r.ok+' of '+r.attempted+' feeds read · '+r.added+' added · '+r.closed+' closed':'Initial listings · awaiting first scheduled refresh'
+  $('sync').textContent=r?'Last refresh '+when(loaded,true)+' · '+r.ok+' of '+r.attempted+' feeds read · '+r.added+' added in refresh · '+r.closed+' closed by feeds':'Initial listings · awaiting first scheduled refresh'
   $('report').textContent=(r?r.scanned+' employer postings scanned. '+r.rechecked+' existing roles rechecked. '+r.unconfirmed+' routes unconfirmed. '+(r.failed.length?'Unavailable or empty feeds: '+r.failed.join(', ')+'. ':''):'')+'The scheduled search checks supported employer feeds every six hours. Other links retain their individual check dates. “Check for updates” loads the most recent published list.'
   $('message').textContent=manual?(same?'You have the latest published list.':'Updated listings loaded.'):''
   render()

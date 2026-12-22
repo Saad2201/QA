@@ -100,6 +100,9 @@ export async function merge(previous,results,now,probeRole=probe,reviewedAdded=0
   const present=new Set(result.items.map(j=>j.code))
   for(const item of result.items){
    const prior=keys(item).map(k=>index.get(k)).find(Boolean)
+   // Age-based review is separate from a provider closure. Re-reading the
+   // same requisition must not put an archived job back into open results.
+   if(prior?.stage==='archived')continue
    const fit=match(item)
    if(!fit && !prior)continue
    if(prior && prior.board && prior.board!==result.board)continue
@@ -130,7 +133,7 @@ export async function merge(previous,results,now,probeRole=probe,reviewedAdded=0
    jobs.push(row);bind(row);report.added++
   }
   for(const old of jobs){
-   if(old.board!==result.board||present.has(old.code)||old.stage==='closed')continue
+   if(old.board!==result.board||present.has(old.code)||['closed','archived'].includes(old.stage))continue
    if(!old.absentSince){old.absentSince=now;continue}
    if(Date.parse(now)-Date.parse(old.absentSince)<86400000)continue
    if(await probeRole(old)==='gone'){

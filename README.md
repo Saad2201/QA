@@ -4,6 +4,8 @@
 
 The public site lists software testing roles in India. Open **Private tracker** to create a passphrase and save a status, an application timeline or a note locally. Unlock it on return to see your filtered lists. Applied, Interview, Offer and Rejected appear only in Applied. NA roles appear only in NA. Choose Not applied or Saved to return a job to its current listing category. Backups are encrypted. Restore into an empty browser using the same passphrase. There is no password reset, server-side tracker, or automatic device sync. Backups must stay out of Git.
 
+**Archived** holds listings removed from the search results on age or relevance grounds. **Closed** holds vacancies reported unavailable. **Needs verification** keeps uncertain links separate. A successful check only confirms what was visible on that date. Some job sites require sign-in. Public IDs remain unchanged so saved and applied records can still be found.
+
 ## Refreshes
 
 The default branch workflow runs on changes to the code or site, on manual dispatch, and at 02:47, 08:47, 14:47 and 20:47 IST. GitHub may delay scheduled runs. Select **Settings → Pages → Source → GitHub Actions**. To run immediately, use **Actions → QA jobs → Run workflow** on main. The button on the site reloads the published JSON.
