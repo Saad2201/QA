@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-23T01:26:06.370Z",
+  "updated": "2026-12-23T09:48:12.254Z",
   "jobs": [
     {
       "id": "tolication-1428",
@@ -2777,13 +2777,32 @@
       "checked": "2026-12-23",
       "reason": "Employer Workday page showed Apply and an end date of 31 March 2027. Prior NBFC or digital-lending experience and hands-on automation are mandatory.",
       "rank": 238
+    },
+    {
+      "id": "buildbear-qy7646v9",
+      "company": "BuildBear Labs",
+      "title": "Quality Assurance (QA) Crusader",
+      "region": "R",
+      "mode": "Remote · India · Bengaluru-listed",
+      "exp": "3+",
+      "pay": "",
+      "source": "Employer",
+      "domain": "Web3",
+      "tags": "manual automation Web3",
+      "match": "T",
+      "stage": "active",
+      "url": "https://www.careers-page.com/buildbear-labs/job/QY7646V9",
+      "first": "2026-12-23",
+      "checked": "2026-12-23",
+      "reason": "Employer career page displayed Apply. Requires 3+ years plus expertise in automation and Web3 testing tools.",
+      "rank": 239
     }
   ],
   "report": {
     "attempted": 87,
     "ok": 84,
-    "scanned": 7551,
-    "added": 0,
+    "scanned": 7527,
+    "added": 1,
     "closed": 0,
     "unconfirmed": 0,
     "failed": [
@@ -2792,6 +2811,6 @@
       "Ashby/pod-network"
     ],
     "rechecked": 9,
-    "reviewedAdded": 0
+    "reviewedAdded": 1
   }
 }
