@@ -1,0 +1,38 @@
+[
+  {
+    "id": "winstia-qa-trainee",
+    "company": "Winstia",
+    "title": "QA Trainee",
+    "region": "R",
+    "mode": "Remote across India · 20 hours/week",
+    "exp": "0–2",
+    "pay": "₹4,000/month + up to ₹2,000 bonus",
+    "source": "Employer",
+    "domain": "POS / Accounting SaaS",
+    "tags": "manual web mobile regression",
+    "match": "T",
+    "stage": "active",
+    "url": "https://winstia.com/careers",
+    "first": "2026-12-24",
+    "checked": "2026-12-24",
+    "reason": "Role-specific application form on careers page. Apply by 27 December 2026. Paid five-month traineeship with no fee."
+  },
+  {
+    "id": "healthify-linkedin-4499220812",
+    "company": "Healthify",
+    "title": "Quality Assurance Engineer",
+    "region": "B",
+    "mode": "Bengaluru · work model unspecified",
+    "exp": "2–5",
+    "pay": "",
+    "source": "LinkedIn",
+    "domain": "Digital health",
+    "tags": "manual web mobile API automation Playwright",
+    "match": "T",
+    "stage": "active",
+    "url": "https://in.linkedin.com/jobs/view/quality-assurance-engineer-at-healthify-4499220812",
+    "first": "2026-12-24",
+    "checked": "2026-12-24",
+    "reason": "Role-specific listing displayed Apply. Hands-on Android and iOS testing, Postman and working Python knowledge are requested."
+  }
+]
