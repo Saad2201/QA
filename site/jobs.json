@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-24T03:51:36.016Z",
+  "updated": "2026-12-24T09:51:21.017Z",
   "jobs": [
     {
       "id": "tolication-1428",
@@ -2969,12 +2969,71 @@
       "checked": "2026-12-24",
       "reason": "Indeed displays Apply. The full-time role is advertised at fresher level.",
       "rank": 248
+    },
+    {
+      "id": "mantle-solutions-106",
+      "company": "Mantle Solutions",
+      "title": "Junior QA Analyst",
+      "region": "O",
+      "mode": "Kochi, Kerala · full-time · work model unspecified",
+      "exp": "1.5+",
+      "pay": "",
+      "source": "Employer",
+      "domain": "E-commerce",
+      "tags": "manual functional regression mobile API Jira Playwright",
+      "match": "S",
+      "stage": "move",
+      "url": "https://mantlesolutions.in/careers/job/?id=106",
+      "first": "2026-12-24",
+      "checked": "2026-12-24",
+      "reason": "Employer lists Kochi. Manual web and mobile testing is central. Basic Playwright and Postman are preferred.",
+      "rank": 249
+    },
+    {
+      "id": "mantle-solutions-108",
+      "company": "Mantle Solutions",
+      "title": "Junior QA Analyst – Automation",
+      "region": "O",
+      "mode": "Kochi, Kerala · full-time · work model unspecified",
+      "exp": "1+",
+      "pay": "",
+      "source": "Employer",
+      "domain": "Retail POS",
+      "tags": "automation Selenium Java SQL regression POS",
+      "match": "T",
+      "stage": "move",
+      "url": "https://www.mantlesolutions.in/careers/job/?id=108",
+      "first": "2026-12-24",
+      "checked": "2026-12-24",
+      "reason": "Separate Kochi POS requisition. Requires Selenium WebDriver and basic Java or Python.",
+      "rank": 250
+    },
+    {
+      "id": "greenhouse-vonage-8998487002",
+      "company": "Vonage",
+      "title": "VoIP Test Engineer II",
+      "url": "https://job-boards.greenhouse.io/vonage/jobs/8998487002",
+      "source": "Greenhouse",
+      "board": "Greenhouse/vonage",
+      "code": "8998487002",
+      "checked": "2026-12-24",
+      "region": "B",
+      "mode": "Bangalore, India",
+      "stage": "active",
+      "exp": "3+",
+      "tags": "manual API mobile",
+      "domain": "Software",
+      "match": "T",
+      "auto": true,
+      "first": "2026-12-24",
+      "pay": "",
+      "rank": 251
     }
   ],
   "report": {
     "attempted": 87,
     "ok": 84,
-    "scanned": 7497,
+    "scanned": 7491,
     "added": 3,
     "closed": 0,
     "unconfirmed": 0,
@@ -2984,6 +3043,6 @@
       "Ashby/pod-network"
     ],
     "rechecked": 9,
-    "reviewedAdded": 3
+    "reviewedAdded": 2
   }
 }
