@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-24T01:30:23.900Z",
+  "updated": "2026-12-24T03:51:36.016Z",
   "jobs": [
     {
       "id": "tolication-1428",
@@ -2911,13 +2911,71 @@
       "checked": "2026-12-24",
       "reason": "Role-specific listing displayed Apply. Hands-on Android and iOS testing, Postman and working Python knowledge are requested.",
       "rank": 245
+    },
+    {
+      "id": "rezifi-software-testing-intern",
+      "company": "Rezifi",
+      "title": "Software Testing Intern",
+      "region": "R",
+      "mode": "Remote across India · internship",
+      "exp": "Not stated",
+      "pay": "₹20,000–30,000/month",
+      "source": "Employer",
+      "domain": "Recruitment software",
+      "tags": "manual web Chrome Playwright TypeScript",
+      "match": "G",
+      "stage": "active",
+      "url": "https://rezifi.com/careers/software-testing-intern",
+      "first": "2026-12-24",
+      "checked": "2026-12-24",
+      "posted": "2026-12-17",
+      "reason": "Employer page includes a role-specific application form. Playwright and basic JavaScript or TypeScript are optional.",
+      "rank": 246
+    },
+    {
+      "id": "pixel-mind-indeed-d0e5ed24e42d6e12",
+      "company": "Pixel Mind IT Solutions",
+      "title": "Junior Software Tester",
+      "region": "B",
+      "mode": "On-site · HSR Layout, Bengaluru",
+      "exp": "1–1.5",
+      "pay": "₹22,000–30,000/month",
+      "source": "Indeed",
+      "domain": "Software services",
+      "tags": "manual functional regression bug-reporting",
+      "match": "G",
+      "stage": "active",
+      "url": "https://in.indeed.com/viewjob?jk=d0e5ed24e42d6e12",
+      "first": "2026-12-24",
+      "checked": "2026-12-24",
+      "reason": "Indeed displays a role-specific application link. The description targets 1–1.5 years and treats basic automation as optional.",
+      "rank": 247
+    },
+    {
+      "id": "sunfra-indeed-8fede83da7f3663a",
+      "company": "Sunfra Technologies",
+      "title": "Manual QA Tester",
+      "region": "B",
+      "mode": "In person · Marathahalli, Bengaluru",
+      "exp": "Fresher",
+      "pay": "₹14,999–15,000/month",
+      "source": "Indeed",
+      "domain": "Software services",
+      "tags": "manual functional regression defects",
+      "match": "T",
+      "stage": "active",
+      "url": "https://in.indeed.com/viewjob?jk=8fede83da7f3663a",
+      "first": "2026-12-24",
+      "checked": "2026-12-24",
+      "reason": "Indeed displays Apply. The full-time role is advertised at fresher level.",
+      "rank": 248
     }
   ],
   "report": {
     "attempted": 87,
     "ok": 84,
-    "scanned": 7496,
-    "added": 0,
+    "scanned": 7497,
+    "added": 3,
     "closed": 0,
     "unconfirmed": 0,
     "failed": [
@@ -2926,6 +2984,6 @@
       "Ashby/pod-network"
     ],
     "rechecked": 9,
-    "reviewedAdded": 0
+    "reviewedAdded": 3
   }
 }
