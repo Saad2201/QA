@@ -1,0 +1,38 @@
+[
+  {
+    "id": "mantle-solutions-106",
+    "company": "Mantle Solutions",
+    "title": "Junior QA Analyst",
+    "region": "O",
+    "mode": "Kochi, Kerala · full-time · work model unspecified",
+    "exp": "1.5+",
+    "pay": "",
+    "source": "Employer",
+    "domain": "E-commerce",
+    "tags": "manual functional regression mobile API Jira Playwright",
+    "match": "S",
+    "stage": "move",
+    "url": "https://mantlesolutions.in/careers/job/?id=106",
+    "first": "2026-12-24",
+    "checked": "2026-12-24",
+    "reason": "Employer lists Kochi. Manual web and mobile testing is central. Basic Playwright and Postman are preferred."
+  },
+  {
+    "id": "mantle-solutions-108",
+    "company": "Mantle Solutions",
+    "title": "Junior QA Analyst – Automation",
+    "region": "O",
+    "mode": "Kochi, Kerala · full-time · work model unspecified",
+    "exp": "1+",
+    "pay": "",
+    "source": "Employer",
+    "domain": "Retail POS",
+    "tags": "automation Selenium Java SQL regression POS",
+    "match": "T",
+    "stage": "move",
+    "url": "https://www.mantlesolutions.in/careers/job/?id=108",
+    "first": "2026-12-24",
+    "checked": "2026-12-24",
+    "reason": "Separate Kochi POS requisition. Requires Selenium WebDriver and basic Java or Python."
+  }
+]
