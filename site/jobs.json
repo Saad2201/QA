@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-25T10:39:46.649Z",
+  "updated": "2026-12-25T20:36:53.473Z",
   "jobs": [
     {
       "id": "tolication-1428",
@@ -3028,13 +3028,34 @@
       "first": "2026-12-24",
       "pay": "",
       "rank": 251
+    },
+    {
+      "id": "lever-endpointclinical-a545f716-7ab1-458b-a26b-8cd05ec06ade",
+      "company": "Endpoint Clinical",
+      "title": "2153469-Test Engineer",
+      "url": "https://jobs.lever.co/endpointclinical/a545f716-7ab1-458b-a26b-8cd05ec06ade",
+      "source": "Lever",
+      "board": "Lever/endpointclinical",
+      "code": "a545f716-7ab1-458b-a26b-8cd05ec06ade",
+      "checked": "2026-12-25",
+      "region": "O",
+      "mode": "Hyderabad, India · hybrid",
+      "stage": "move",
+      "exp": "2–4",
+      "tags": "manual automation mobile",
+      "domain": "Healthcare",
+      "match": "G",
+      "auto": true,
+      "first": "2026-12-25",
+      "pay": "",
+      "rank": 252
     }
   ],
   "report": {
     "attempted": 87,
     "ok": 84,
-    "scanned": 7476,
-    "added": 0,
+    "scanned": 7477,
+    "added": 1,
     "closed": 0,
     "unconfirmed": 0,
     "failed": [
