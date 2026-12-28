@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-28T01:11:52.791Z",
+  "updated": "2026-12-28T11:38:32.703Z",
   "jobs": [
     {
       "id": "tolication-1428",
@@ -3027,7 +3027,8 @@
       "auto": true,
       "first": "2026-12-24",
       "pay": "",
-      "rank": 251
+      "rank": 251,
+      "absentSince": "2026-12-28T11:38:32.703Z"
     },
     {
       "id": "lever-endpointclinical-a545f716-7ab1-458b-a26b-8cd05ec06ade",
@@ -3054,7 +3055,7 @@
   "report": {
     "attempted": 87,
     "ok": 84,
-    "scanned": 7463,
+    "scanned": 7419,
     "added": 0,
     "closed": 0,
     "unconfirmed": 0,
@@ -3063,7 +3064,7 @@
       "Ashby/opendr",
       "Ashby/pod-network"
     ],
-    "rechecked": 11,
+    "rechecked": 10,
     "reviewedAdded": 0
   }
 }
